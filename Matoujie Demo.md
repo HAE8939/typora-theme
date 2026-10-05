@@ -185,85 +185,35 @@ sequenceDiagram
 
 ---
 
-## 12. 按钮 / Buttons
+## 12. 键盘标签
 
-语法（编辑时即生效）：
+键盘标签：请使用 <kbd>Ctrl</kbd> + <kbd>C</kbd> 来复制文本。
 
-[<kbd>标准按钮</kbd>](https://github.com/) *[<kbd>次按钮</kbd>](https://github.com/)* **[<kbd>超级按钮</kbd>](https://github.com/)**
+## 13. 按钮标签
+
+
+按钮标签：点击[<kbd>按钮</kbd>](可选，放置链接)查看详情。
+
+其他按钮效果：*[<kbd>使用`*`改变样式</kbd>](可选，放置链接)*
+
+其他按钮效果：**[<kbd>使用`**`改变样式</kbd>](可选，放置链接)**
+
 
 独立一行只有按钮时自动居中：
 
-[<kbd>开始使用 / Get Started</kbd>](https://github.com/)
+[<kbd>按钮</kbd>](可选，放置链接)
 
-文字与按钮混排：*[<kbd>查看文档 / Docs</kbd>](https://github.com/)*
+独立一行只有按钮时取消居中：
 
-> 注 1：按钮链接不显示链接图标；按钮内也可放图片作为图标。
->
-> 注 2：按钮与文字混排时可能被误判为「整行按钮」而居中——把混排文字用 `<span>文字</span>` 包裹即可解除居中。
+<span>[<kbd>按钮</kbd>](可选，放置链接)</span>
 
 ---
 
-## 13. 分栏排版 / Columns
+## 14. 页签标签
 
-语法：**N 个 `---` 后跟 N+1 个连续引用块 = N+1 栏。**
-
-触发条件：分隔线后必须有 **≥2 个连续引用块** 才构成分栏。只跟 1 个引用块时视为普通排版——`---` 正常显示为装饰分割线，引用块保持整宽（`---` 后接引言是常见写法，不会被误判）。
-
-双栏（1 个 `---` + 2 个引用块）：
-
----
-
-> **左栏 / Left**
->
-> 分栏由分隔线加连续引用块组成，适合并排对比、多方案展示。
-
-> **右栏 / Right**
->
-> 引用块与 Callout 卡片均可作为分栏成员，保留原有配色。
-
-三栏（2 个 `---` + 3 个 Callout）：
-
----
-
----
-
-> [!NOTE]
->
-> **第一栏**
->
-> 使用 `---` `---` 两条分隔线。
-
-> [!TIP]
->
-> **第二栏**
->
-> 建议每栏内容长度相近，视觉更整齐。
-
-> [!CAUTION]
->
-> **第三栏**
->
-> 五栏同理：4 条分隔线 + 5 个引用块。
-
----
-
-## 14. PDF 导出优化 / Print
-
-打印 / 导出 PDF 时的行为（`@media print`）：
-
-- 长代码块**自动换行并允许跨页**，不再横向溢出裁切
-- 长表格允许跨页，**表头每页自动重复**，单行不断开
-- 标题不落单（标题不会成为页面最后一个元素）
-- 图片、表格行、列表项、引用块尽量不跨页
-- 链接图标打印时自动隐藏
-
----
-
-## 15. 页签组 / Tab Groups
-
-> 需配合 `matoujie-plugin.txt`，**导出 HTML 后生效**，编辑器内不做转换。
-
-语法：在连续内容（表格/插图/引用块/Callout/代码块，中间不能被标题、列表、分隔线打断）的第一个内容前，空一行写 `*tab*`（若 Typora 开启了上标扩展，也可写 `_^tab^_`）。
+每个面板第一行若是独立加粗行，会自动作为页签标签。
+导出后点击页签切换，或用 Tab / Shift+Tab 键轮换。
+不足两个面板时标记会被自动移除，不影响正文。
 
 *tab*
 
@@ -281,6 +231,18 @@ sequenceDiagram
 
 ---
 
+## 15. PDF 导出优化 / Print
+
+打印 / 导出 PDF 时的行为（`@media print`）：
+
+- 长代码块**自动换行并允许跨页**，不再横向溢出裁切
+- 长表格允许跨页，**表头每页自动重复**，单行不断开
+- 标题不落单（标题不会成为页面最后一个元素）
+- 图片、表格行、列表项、引用块尽量不跨页
+- 链接图标打印时自动隐藏
+
+---
+
 ## 16. 代码块增强 / Code Blocks
 
 > 需配合 `matoujie-plugin.txt`，**导出 HTML 后生效**。
@@ -288,3 +250,77 @@ sequenceDiagram
 - 每个代码块右上角有**复制按钮**（悬停显示），点击后反馈「✓ 已复制」
 - 超过 20 行的长代码**默认折叠**，点击「展开全部」查看（阈值可在插件顶部 `CONFIG` 修改）
 - 打印 / 导出 PDF 时自动全部展开、隐藏按钮
+
+```
+// MT-Deck 示例：读取并筛选本地 Prompt 卡片
+const promptCards = [
+  {
+    id: 1,
+    title: "室内效果图优化",
+    category: "Interior",
+    tags: ["写实", "灯光", "材质"],
+    favorite: true
+  },
+  {
+    id: 2,
+    title: "小红书爆款标题",
+    category: "Content",
+    tags: ["小红书", "标题", "营销"],
+    favorite: false
+  },
+  {
+    id: 3,
+    title: "产品需求分析",
+    category: "Product",
+    tags: ["PRD", "分析", "产品"],
+    favorite: true
+  }
+];
+
+function searchCards(keyword, cards) {
+  if (!keyword.trim()) {
+    return cards;
+  }
+
+  const query = keyword.toLowerCase();
+
+  return cards.filter(card => {
+    const searchableText = [
+      card.title,
+      card.category,
+      ...card.tags
+    ].join(" ").toLowerCase();
+
+    return searchableText.includes(query);
+  });
+}
+
+function getFavorites(cards) {
+  return cards.filter(card => card.favorite);
+}
+
+async function loadPromptCards() {
+  try {
+    const response = await fetch("./prompts/index.json");
+
+    if (!response.ok) {
+      throw new Error(`加载失败：${response.status}`);
+    }
+
+    const data = await response.json();
+    console.log(`成功加载 ${data.length} 张 Prompt 卡片`);
+
+    return data;
+  } catch (error) {
+    console.error("无法读取 Prompt 数据：", error);
+    return [];
+  }
+}
+
+const results = searchCards("室内", promptCards);
+const favorites = getFavorites(promptCards);
+
+console.table(results);
+console.log("收藏数量：", favorites.length);
+```
+

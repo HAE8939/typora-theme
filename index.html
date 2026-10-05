@@ -360,19 +360,6 @@
     .demo-btn-row { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
     .demo-btn-center { text-align: center; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px dashed var(--border); }
 
-    /* Demo: columns */
-    .demo-cols { display: flex; gap: 2%; margin-bottom: 1.25rem; }
-    .demo-cols:last-of-type { margin-bottom: 0; }
-    .demo-col {
-      flex: 1;
-      background: #f5efe7;
-      border-left: 4px solid #d8a06f;
-      border-radius: 6px;
-      padding: 0.9rem 1rem;
-      box-shadow: var(--shadow);
-    }
-    .demo-col h4 { font-size: 14px; font-weight: 600; margin-bottom: 0.4rem; }
-    .demo-col p { font-size: 13px; line-height: 1.6; color: var(--text); }
 
     /* Demo: tabs */
     .demo-tab-bar { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
@@ -644,11 +631,6 @@
           <p><code>[&lt;kbd&gt;按钮&lt;/kbd&gt;](url)</code> 实心 / 斜体描边 / 粗体深色三态，整行按钮自动居中。</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🗂️</div>
-          <h3>分栏排版</h3>
-          <p>N 个 <code>---</code> + N+1 个连续引用块 = 2~5 栏，适合并排对比与多方案展示。</p>
-        </div>
-        <div class="feature-card">
           <div class="feature-icon">📑</div>
           <h3>页签组</h3>
           <p><code>*tab*</code> 标记 + 连续内容，导出 HTML 后轮换展示（可选插件）。</p>
@@ -711,38 +693,6 @@
           <a class="demo-btn" href="https://github.com/HAE8939/typora-theme">开始使用 / Get Started</a>
         </div>
         <p class="demo-caption">语法：<code>[&lt;kbd&gt;标准按钮&lt;/kbd&gt;](url)</code> 实心 · <code>*[…]*</code> 描边 · <code>**[…]**</code> 深色；整行只有按钮时自动居中（上方虚线以下即为居中示例）。</p>
-      </div>
-    </div>
-
-    <!-- 分栏排版 -->
-    <div class="section">
-      <div class="section-title">分栏排版</div>
-      <div class="demo-panel">
-        <div class="demo-cols">
-          <div class="demo-col">
-            <h4>左栏 / Left</h4>
-            <p>分隔线加连续引用块组成，适合并排对比、多方案展示。</p>
-          </div>
-          <div class="demo-col">
-            <h4>右栏 / Right</h4>
-            <p>引用块与 Callout 卡片均可作为分栏成员，保留原有配色。</p>
-          </div>
-        </div>
-        <div class="demo-cols">
-          <div class="demo-col">
-            <h4>第一栏</h4>
-            <p>使用两条分隔线。</p>
-          </div>
-          <div class="demo-col">
-            <h4>第二栏</h4>
-            <p>建议每栏长度相近。</p>
-          </div>
-          <div class="demo-col">
-            <h4>第三栏</h4>
-            <p>五栏同理。</p>
-          </div>
-        </div>
-        <p class="demo-caption">语法：N 个 <code>---</code> 后跟 N+1 个连续引用块 = N+1 栏（上为双栏，下为三栏）。</p>
       </div>
     </div>
 

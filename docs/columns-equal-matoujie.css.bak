@@ -1,0 +1,1709 @@
+/**
+ * Matoujie Theme for Typora (Final Revised Edition)
+ *
+ * Author: HAE
+ * Revised: Based on Color Audit & Mimo Model Review
+ * Design goals:
+ * - Keep a calm, high-readability reading surface
+ * - Improve keyboard focus, long-text handling, and Typora UI contrast
+ * - [Fix] Enhanced accessibility for links
+ * - [Fix] Complete CSS variable decoupling for UI Cards
+ * - [Fix] Code cleanup for duplicate rules
+ */
+
+/* ============================================================
+ @font-face — 字体系统
+ 策略：unicode-range 隔离中英文，字重解耦
+ ============================================================ */
+
+/* --- Inter — 英文 / 拉丁字符 --- */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/inter/Inter-Light.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/inter/Inter-Regular.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/inter/Inter-Italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/inter/Inter-Medium.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/inter/Inter-Bold.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --- Noto Sans SC — 中文字符 --- */
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/noto-sans-sc/NotoSansSC-Light.woff2') format('woff2');
+  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF, U+3000-303F, U+FF00-FFEF, U+FE30-FE4F, U+2E80-2EFF;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/noto-sans-sc/NotoSansSC-Regular.woff2') format('woff2');
+  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF, U+3000-303F, U+FF00-FFEF, U+FE30-FE4F, U+2E80-2EFF;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/noto-sans-sc/NotoSansSC-Medium.woff2') format('woff2');
+  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF, U+3000-303F, U+FF00-FFEF, U+FE30-FE4F, U+2E80-2EFF;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/noto-sans-sc/NotoSansSC-Bold.woff2') format('woff2');
+  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF, U+3000-303F, U+FF00-FFEF, U+FE30-FE4F, U+2E80-2EFF;
+}
+
+/* --- JetBrains Mono — 代码 / 等宽 --- */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono/JetBrainsMono-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono/JetBrainsMono-Italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono/JetBrainsMono-Medium.woff2') format('woff2');
+}
+
+/* ========================================
+ Tokens (Fonts & Colors First)
+ ======================================== */
+:root {
+  /* Fonts — Inter + Noto Sans SC + JetBrains Mono (unicode-range 隔离) */
+  --font-ui: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: var(--font-ui);
+  --font-heading: var(--font-ui);
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", "Consolas", monospace;
+  --monospace: var(--font-mono);
+
+  /* Core Colors */
+  --bg-color: #faf9f5;
+  --text-color: #1a1a18;
+  --text-muted: #6b6b62;
+  --text-faint: #8a8a80;
+  --text-subtle: #6b6b62;
+
+  /* Primary Colors */
+  --primary-color: #d97757;
+  --primary-color-hover: #c4623f;
+  
+  /* [Fix] Link Colors - 提升对比度以满足 WCAG AA 标准 */
+  --link-color: #b8603f;             /* 对比度 > 4.5:1 */
+  --link-color-hover: #9a4d2f;
+
+  --border-color: #e6e0d4;
+  --table-border-color: #ddd7ca;
+
+  /* Code blocks (warm light palette) */
+  --code-bg-color: #f3f0e8;
+  --code-text-color: #3b2f2a;
+
+  /* Inline Emphasis */
+  --mark-bg-color: #fff3cd;
+  --mark-text-color: var(--text-color);
+
+  /* Typora UI variables (kept for compatibility) */
+  --side-bar-bg-color: var(--bg-color);
+  --window-border: 1px solid var(--border-color);
+  --active-file-bg-color: #ede9e0;
+  --active-file-text-color: inherit;
+  --active-file-border-color: var(--primary-color);
+  --item-hover-bg-color: #d9775714;
+  --item-hover-text-color: var(--primary-color);
+  --md-char-color: #c7c5c5;
+  --meta-content-color: #7f8c8d;
+  --select-text-bg-color: #d9775766;
+  --select-text-font-color: inherit;
+
+  /* Scrollbar */
+  --scrollbar-thumb-hover: #a69f95;
+
+  /* Radii / Shadows / Motion */
+  --radius-small: 6px;
+  --radius-medium: 8px;
+  --radius-large: 12px;
+  --shadow-small: 0 2px 8px #00000014;
+  --shadow-medium: 0 4px 16px #0000001f;
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.3s ease;
+  --content-line-height: 1.78;
+  --focus-ring-color: #d9775766;
+  --focus-ring-shadow: #d9775724;
+  --code-tab-size: 4;
+
+  /* Sidebar Palette */
+  --sidebar-bg: #faf9f5;
+  --sidebar-bg-2: #f3f0e8;
+  --sidebar-border-strong: #e0d9cc;
+  --sidebar-text: #1a1a18;
+  --sidebar-muted: #7a7a6e;
+  --sidebar-accent: #d97757;
+  --sidebar-hover: #d9775714;
+  --sidebar-active: #d9775729;
+  --sidebar-active-gradient-end: #d9775738;
+  --sidebar-active-border-color: #d9775740;
+  --sidebar-divider-color: #e6e0d4;
+  --sidebar-input-bg: #d977570d;
+  --sidebar-input-inset-highlight: #ffffff0d;
+  --sidebar-focus-ring-color: #d9775729;
+  --sidebar-shadow: 10px 14px 38px #00000014;
+  --sidebar-active-shadow-color: #0000001f;
+
+  /* Callouts / Alerts */
+  --blockquote-border-color: #d8a06f;
+  --blockquote-bg: #f5efe7;
+  
+  /* Callout tokens */
+  --callout-note: #3a6fd4;
+  --callout-note-bg: #3a6fd41a;
+  --callout-caution: #c93030;
+  --callout-caution-bg: #c930301a;
+  --callout-tip: #1a8c45;
+  --callout-tip-bg: #1a8c451a;
+  --callout-important: #6e35d4;
+  --callout-important-bg: #6e35d41a;
+  --callout-warning: #c46e1a;
+  --callout-warning-bg: #c46e1a1a;
+
+  /* [New] UI Card Extensions Tokens - 完全解耦，避免硬编码 */
+  --card-important-bg: #141413;          
+  --card-important-text: #f0ede6;        
+  --card-important-muted-text: #d4d0c8;  /* [Fix] Feature Card 柔和文本色 */
+  --card-important-border: #d97757;      
+  
+  --card-note-bg: #faf9f5;               /* Info Card 背景 */
+  --card-note-border: var(--border-color);
+
+  --card-tip-bg: #eef5ef;                /* Tip Card 背景（浅绿） */
+  --card-tip-border: var(--callout-tip);
+
+  --card-warning-bg: #fbf3e7;            /* Warning Card 背景（浅琥珀） */
+  --card-warning-border: var(--callout-warning);
+  
+  --card-caution-bg: #fdf2f2;            
+  --card-caution-border: #c93030;        
+
+  /* Tables / Footnotes / TOC */
+  --table-row-hover-bg: #d977570a;
+  --footnote-ref-bg: #d977571a;
+  --toc-bg: #d977570d;
+
+  /* Table Grid Picker */
+  --table-grid-cell-size: 16px;
+  --table-grid-gap: 2px;
+  --table-grid-selected-bg: rgba(85, 85, 85, 0.32);
+  --table-grid-preview-bg: #d977574d;
+  --table-grid-corner-radius: 6px;
+
+  /* Syntax Highlight (warm light palette) */
+  --syntax-comment: #a08060;
+  --syntax-keyword: #b04a32;
+  --syntax-number: #b45309;
+  --syntax-identifier: var(--code-text-color);
+  --syntax-variable-2: #a84020;
+  --syntax-variable-3: #a16207;
+  --syntax-string: #5d7a10;  /* [Fix] 偏暖的橄榄绿 */
+  --syntax-tag: #c03535;
+  --syntax-error-text: #ffffff;
+  --syntax-error-bg: #b42318;
+
+  /* Buttons */
+  --primary-btn-text-color: #ffffff;
+  --primary-btn-border-color: #c4623f;
+
+  /* Link Icon */
+  --link-icon-content: "\29C9\00A0";
+  --link-icon-opacity: 0.55;
+  --link-icon-size: 0.8em;
+}
+
+/* ========================================
+ Base / Global
+ ======================================== */
+html {
+  font-size: 16px;
+  background-color: var(--bg-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  font-family: var(--font-body);
+  color: var(--text-color);
+  line-height: var(--content-line-height);
+  margin: 0;
+  padding: 0;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+content {
+  background: var(--bg-color);
+}
+
+::selection,
+::-moz-selection {
+  background-color: var(--select-text-bg-color);
+  color: var(--select-text-font-color);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-faint);
+  border-radius: var(--radius-small);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ========================================
+ Writing Area
+ ======================================== */
+#write {
+  max-width: 90ch;
+  margin: 0 auto;
+  padding: 60px 20px 120px;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-color);
+  line-height: var(--content-line-height);
+}
+
+#typora-source.focus-mode,
+#write.focus-mode {
+  background-color: var(--bg-color);
+}
+
+/* ========================================
+ Typography
+ ======================================== */
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-color);
+  line-height: 1.25;
+  margin: 2.2rem 0 1rem;
+  scroll-margin-top: 5.5rem;
+}
+
+#write h1 {
+  font-size: 2.1rem;
+  padding-bottom: 0.5em;
+  border-bottom: 2px solid var(--primary-color);
+  margin-top: 0;
+}
+
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+#write h2 {
+  font-size: 1.8rem;
+}
+
+#write h3 {
+  font-size: 1.5rem;
+}
+
+#write h4 {
+  font-size: 1.25rem;
+}
+
+#write h5 {
+  font-size: 1.1rem;
+}
+
+#write h6 {
+  font-size: 1rem;
+  color: var(--text-subtle);
+}
+
+#write p {
+  margin: 1em 0;
+}
+
+#write p,
+#write li,
+#write blockquote,
+#write td,
+#write th,
+#write .md-toc a,
+#write .md-footnote,
+#write .md-def-link {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#write hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 2.5em 0;
+  position: relative;
+}
+
+#write hr:after {
+  content: '✦';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--bg-color);
+  color: var(--primary-color);
+  padding: 0 1em;
+}
+
+/* ========================================
+ Links & Inline Emphasis
+ ======================================== */
+#write a {
+  color: var(--link-color);
+  text-decoration: none;
+  border-bottom: none;
+  transition: var(--transition-fast);
+}
+
+#write a:hover {
+  color: var(--link-color-hover);
+}
+
+#write a:focus,
+#write a:active {
+  outline: none;
+}
+
+#write a:focus,
+#write a:focus-visible,
+button:focus,
+button:focus-visible,
+input:focus,
+input:focus-visible,
+select:focus,
+select:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+.btn:focus,
+.btn:focus-visible,
+.btn-default:focus,
+.btn-default:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--focus-ring-shadow);
+}
+
+#write strong {
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+#write em {
+  font-style: italic;
+  color: var(--text-color);
+}
+
+#write code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  tab-size: var(--code-tab-size);
+  background-color: var(--code-bg-color);
+  padding: 0.2em 0.4em;
+  border-radius: var(--radius-small);
+  color: var(--code-text-color);
+}
+
+#write mark {
+  background-color: var(--mark-bg-color);
+  color: var(--mark-text-color);
+  padding: 0.2em 0.4em;
+  border-radius: var(--radius-small);
+}
+
+#write del {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+/* [Fix] 清理冗余的 sup/sub 规则 */
+body #write sup {
+  font-size: 0.75em;
+  line-height: 1;
+  vertical-align: super;
+}
+
+body #write sub {
+  font-size: 0.75em;
+  line-height: 1;
+  vertical-align: sub;
+}
+
+/* ========================================
+ Lists
+ ======================================== */
+#write ul,
+#write ol {
+  padding-left: 2em;
+  margin: 1em 0;
+}
+
+#write ul {
+  list-style-type: disc;
+}
+
+#write ul ul {
+  list-style-type: circle;
+  margin: 0.5em 0;
+}
+
+#write ol {
+  list-style-type: decimal;
+}
+
+#write ol ol {
+  list-style-type: lower-alpha;
+  margin: 0.5em 0;
+}
+
+#write li {
+  margin: 0.5em 0;
+  line-height: 1.6;
+}
+
+#write .task-list {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+#write .task-list-item {
+  position: relative;
+  padding-left: 2.1rem;
+  margin: 0.45rem 0;
+}
+
+#write .task-list-item input[type="checkbox"] {
+  position: absolute;
+  left: 0;
+  top: 0.14em;
+  width: 1.3em;
+  height: 1.3em;
+  right: -0.1em;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 6px;
+  border: 2px solid var(--primary-color);
+  background: transparent;
+  margin: 0;
+  display: inline-block;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+#write .task-list-item input[type="checkbox"]:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 8.5l3 3 6-6' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* ========================================
+ Code Fences
+ ======================================== */
+#write pre.md-fences,
+#write pre.md-meta-block,
+#write .md-diagram-panel,
+#write .mathjax-block,
+#write [mdtype="math_block"] {
+  background-color: var(--code-bg-color);
+  border-radius: var(--radius-medium);
+  padding: 1.2em;
+  margin: 1.5em 0;
+  box-shadow: var(--shadow-small);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  line-height: 1.6;
+  tab-size: var(--code-tab-size);
+  border: 1px solid var(--border-color);
+  color: var(--code-text-color);
+}
+
+#write pre.md-fences code {
+  background-color: transparent;
+  padding: 0;
+  font-size: 1em;
+}
+
+/* ========================================
+ Blockquotes & Callouts
+ ======================================== */
+body #write blockquote {
+  --callout-color: var(--blockquote-border-color);
+  --callout-bg: var(--blockquote-bg);
+}
+
+body #write .md-alert,
+.md-alert {
+  --callout-color: var(--callout-note);
+  --callout-bg: var(--callout-note-bg);
+}
+
+body #write blockquote,
+body #write .md-alert,
+.md-alert {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1rem;
+  border-left: 4px solid var(--callout-color);
+  background: var(--callout-bg);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-small);
+  color: var(--text-color);
+  box-sizing: border-box;
+}
+
+body #write blockquote p,
+body #write .md-alert p,
+.md-alert p {
+  margin: 0.5em 0;
+  color: inherit;
+}
+
+body #write blockquote cite {
+  color: var(--text-subtle);
+  font-style: italic;
+}
+
+/* ========================================
+ UI Card Extensions (restrained style)
+ ======================================== */
+
+/* ---- Feature Card (via [!IMPORTANT]) ---- */
+body #write .md-alert.md-alert-important {
+  --callout-color: var(--card-important-border);
+  background: var(--card-important-bg);
+  border-left: none;
+  border-top: 3px solid var(--card-important-border);
+  border-radius: var(--radius-large);
+  padding: 1.8rem 1.6rem 1.5rem;
+  color: var(--card-important-text);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+  margin: 2rem 0;
+}
+
+body #write .md-alert.md-alert-important .md-alert-text {
+  color: var(--primary-color);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+/* [Fix] 使用变量替换硬编码的柔和文本色 */
+body #write .md-alert.md-alert-important p {
+  color: var(--card-important-muted-text);
+  line-height: 1.7;
+}
+
+body #write .md-alert.md-alert-important strong {
+  color: var(--card-important-text);
+  font-weight: 700;
+}
+
+body #write .md-alert.md-alert-important a {
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  border-bottom: none;
+}
+
+/* ---- Info Card (via [!NOTE]) ---- */
+/* [Fix] 使用专用变量 */
+body #write .md-alert.md-alert-note {
+  --callout-color: var(--card-note-border);
+  background: var(--card-note-bg);
+  border-left: none;
+  border: 1.5px solid var(--card-note-border);
+  border-radius: var(--radius-large);
+  padding: 1.5rem 1.5rem 1.4rem;
+  box-shadow: var(--shadow-small);
+  margin: 1.8rem 0;
+  position: relative;
+}
+
+body #write .md-alert.md-alert-note::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 3px;
+  background: var(--primary-color);
+  border-radius: 2px;
+  margin-bottom: 0.9rem;
+}
+
+body #write .md-alert.md-alert-note .md-alert-text {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+body #write .md-alert.md-alert-note p {
+  color: var(--text-color);
+  font-size: 0.95rem;
+}
+
+/* ---- Tip Card (via [!TIP]) ---- */
+/* 标准 callout 语言：语义绿 + 色条 + 可见标题 + 正文层次（与 NOTE/CAUTION 一致） */
+body #write .md-alert.md-alert-tip {
+  --callout-color: var(--card-tip-border);
+  background: var(--card-tip-bg);
+  border-left: none;
+  border: 1.5px solid var(--card-tip-border);
+  border-radius: var(--radius-large);
+  padding: 1.5rem 1.5rem 1.4rem;
+  box-shadow: var(--shadow-small);
+  margin: 1.8rem 0;
+  position: relative;
+}
+
+body #write .md-alert.md-alert-tip::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 3px;
+  background: var(--card-tip-border);
+  border-radius: 2px;
+  margin-bottom: 0.9rem;
+}
+
+body #write .md-alert.md-alert-tip .md-alert-text {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--card-tip-border);
+  margin-bottom: 0.6rem;
+}
+
+body #write .md-alert.md-alert-tip p {
+  color: var(--text-color);
+  font-size: 0.95rem;
+}
+
+/* ---- Warning Card (via [!WARNING]) ---- */
+/* 标准 callout 语言：语义琥珀 + 色条 + 可见「⚠ WARNING」标题 + 正文层次 */
+body #write .md-alert.md-alert-warning {
+  --callout-color: var(--card-warning-border);
+  background: var(--card-warning-bg);
+  border-left: none;
+  border: 1.5px solid var(--card-warning-border);
+  border-radius: var(--radius-large);
+  padding: 1.5rem 1.5rem 1.4rem;
+  box-shadow: var(--shadow-small);
+  margin: 1.8rem 0;
+  position: relative;
+}
+
+body #write .md-alert.md-alert-warning::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 3px;
+  background: var(--card-warning-border);
+  border-radius: 2px;
+  margin-bottom: 0.9rem;
+}
+
+body #write .md-alert.md-alert-warning .md-alert-text {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--card-warning-border);
+  margin-bottom: 0.6rem;
+}
+
+body #write .md-alert.md-alert-warning p {
+  color: var(--text-color);
+  font-size: 0.95rem;
+}
+
+/* ---- Danger Card (via [!CAUTION]) ---- */
+body #write .md-alert.md-alert-caution {
+  --callout-color: var(--card-caution-border);
+  background: var(--card-caution-bg);
+  border-left: none;
+  border: 1.5px solid var(--card-caution-border);
+  border-radius: var(--radius-large);
+  padding: 1.5rem 1.5rem 1.4rem;
+  box-shadow: var(--shadow-small);
+  margin: 1.8rem 0;
+  position: relative;
+}
+
+body #write .md-alert.md-alert-caution::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 3px;
+  background: var(--card-caution-border);
+  border-radius: 2px;
+  margin-bottom: 0.9rem;
+}
+
+body #write .md-alert.md-alert-caution .md-alert-text {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--card-caution-border);
+  margin-bottom: 0.6rem;
+}
+
+body #write .md-alert.md-alert-caution p {
+  color: var(--text-color);
+  font-size: 0.95rem;
+}
+
+/* ========================================
+ Tables
+ ======================================== */
+#write table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin: 1.5em 0;
+  background-color: var(--bg-color);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-small);
+  border: 1px solid var(--table-border-color);
+}
+
+#write thead {
+  background-color: var(--code-bg-color);
+}
+
+#write th {
+  padding: 0.8em 1em;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-color);
+  vertical-align: top;
+  border-bottom: 2px solid var(--table-border-color);
+  border-right: 1px solid var(--table-border-color);
+}
+
+#write td {
+  padding: 0.8em 1em;
+  vertical-align: top;
+  border-bottom: 1px solid var(--table-border-color);
+  border-right: 1px solid var(--table-border-color);
+}
+
+#write tr> :last-child {
+  border-right: none;
+}
+
+#write tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#write tbody tr:hover {
+  background-color: var(--table-row-hover-bg);
+}
+
+/* (Table Grid Picker & Edit styles omitted for brevity, unchanged from previous step) */
+/* ========================================
+ 强制覆写区 — Table Grid
+ (保留原有 !important 规则以覆盖 Typora 内联样式)
+ ======================================== */
+ table.md-grid-board { table-layout: fixed; border-collapse: separate; border-spacing: var(--table-grid-gap); font-size: 0; line-height: 0; }
+ .md-table-resize-popover table.md-grid-board { border-collapse: separate !important; border-spacing: var(--table-grid-gap) !important; background-color: var(--border-color) !important; padding: var(--table-grid-gap) !important; border-radius: var(--radius-medium); -webkit-clip-path: inset(0 round var(--radius-medium)); clip-path: inset(0 round var(--radius-medium)); margin: 8px auto 0 !important; width: auto !important; }
+ .md-table-resize-popover { --item-hover-bg-color: var(--table-grid-preview-bg); }
+ .md-table-resize-popover>.md-grid-board-wrap { border-radius: calc(var(--radius-medium) - 1px) !important; overflow: hidden !important; background: transparent !important; }
+ .md-table-resize-popover table.md-grid-board { border: 0 !important; box-shadow: none !important; }
+ .md-table-resize-popover .popover-title { display: flex !important; align-items: center !important; justify-content: center !important; gap: var(--table-grid-gap) !important; text-align: center; border: 0 !important; }
+ .md-table-resize-popover.popover>.popover-content, .md-table-resize-popover .popover-content { border-radius: inherit; overflow: hidden; background: transparent; }
+ .md-table-resize-popover hr { display: none !important; }
+ .md-table-resize-popover.popover.bottom>.arrow, .md-table-resize-popover.popover.bottom .arrow { border-bottom-color: var(--border-color) !important; }
+ .md-table-resize-popover.popover.bottom>.arrow::after, .md-table-resize-popover.popover.bottom .arrow::after { border-bottom-color: var(--side-bar-bg-color) !important; }
+ .md-table-edit .md-grid-board table, .md-table-edit .table-grid table { border-collapse: collapse; border-spacing: 0; }
+ .md-table-edit table.md-grid-board { border-collapse: separate !important; border-spacing: var(--table-grid-gap) !important; background-color: var(--border-color) !important; padding: var(--table-grid-gap) !important; border-radius: var(--radius-medium); -webkit-clip-path: inset(0 round var(--radius-medium)); clip-path: inset(0 round var(--radius-medium)); margin: 8px auto 0 !important; width: auto !important; table-layout: fixed; }
+ body .md-table-edit .md-grid-board td, body .md-table-edit .table-grid td { box-sizing: border-box; padding: 0 !important; margin: 0 !important; width: var(--table-grid-cell-size) !important; height: var(--table-grid-cell-size) !important; border: 0 !important; background-color: var(--bg-color); box-shadow: none !important; border-radius: 0 !important; vertical-align: top; overflow: hidden; }
+ body .md-table-resize-popover table.md-grid-board td { box-sizing: border-box; padding: 0 !important; margin: 0 !important; width: var(--table-grid-cell-size) !important; height: var(--table-grid-cell-size) !important; border: 0 !important; background-color: var(--bg-color); box-shadow: none !important; border-radius: 0 !important; overflow: hidden; }
+ body .md-table-resize-popover table.md-grid-board tr:first-child td:first-child, body .md-table-edit table.md-grid-board tr:first-child td:first-child { border-top-left-radius: var(--table-grid-corner-radius) !important; }
+ body .md-table-resize-popover table.md-grid-board tr:first-child td:last-child, body .md-table-edit table.md-grid-board tr:first-child td:last-child { border-top-right-radius: var(--table-grid-corner-radius) !important; }
+ body .md-table-resize-popover table.md-grid-board tr:last-child td:first-child, body .md-table-edit table.md-grid-board tr:last-child td:first-child { border-bottom-left-radius: var(--table-grid-corner-radius) !important; }
+ body .md-table-resize-popover table.md-grid-board tr:last-child td:last-child, body .md-table-edit table.md-grid-board tr:last-child td:last-child { border-bottom-right-radius: var(--table-grid-corner-radius) !important; }
+ body .md-table-resize-popover table.md-grid-board tr:first-child td:first-child>a, body .md-table-edit table.md-grid-board tr:first-child td:first-child>a { border-top-left-radius: var(--table-grid-corner-radius) !important; }
+ body .md-table-resize-popover table.md-grid-board tr:first-child td:last-child>a, body .md-table-edit table.md-grid-board tr:first-child td:last-child>a { border-top-right-radius: var(--table-grid-corner-radius) !important; }
+ body .md-table-resize-popover table.md-grid-board tr:last-child td:first-child>a, body .md-table-edit table.md-grid-board tr:last-child td:first-child>a { border-bottom-left-radius: var(--table-grid-corner-radius) !important; }
+ body .md-table-resize-popover table.md-grid-board tr:last-child td:last-child>a, body .md-table-edit table.md-grid-board tr:last-child td:last-child>a { border-bottom-right-radius: var(--table-grid-corner-radius) !important; }
+ body .md-table-resize-popover table.md-grid-board td, body .md-table-edit table.md-grid-board td { background-image: none !important; }
+ body .md-table-resize-popover table.md-grid-board td::before, body .md-table-resize-popover table.md-grid-board td::after, body .md-table-edit table.md-grid-board td::before, body .md-table-edit table.md-grid-board td::after { content: none !important; display: none !important; }
+ body .md-table-resize-popover table.md-grid-board td>* { display: block !important; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; outline: none !important; box-sizing: border-box !important; }
+ body .md-table-resize-popover table.md-grid-board td>*[style*="background"] { background: var(--table-grid-preview-bg) !important; }
+ body .md-table-resize-popover table.md-grid-board td[style*="background"] { background: var(--table-grid-preview-bg) !important; }
+ body .md-table-resize-popover table.md-grid-board td>a { background: transparent !important; }
+ body .md-table-resize-popover table.md-grid-board td>a.md-active, body .md-table-resize-popover table.md-grid-board a.md-active { background: var(--table-grid-preview-bg) !important; }
+ body .md-table-edit table.md-grid-board td.md-grid-ext, body .md-table-edit .md-grid-board td.md-grid-ext { background: var(--table-grid-selected-bg) !important; }
+ body table.md-grid-board td.md-grid-ext, body .md-grid-board td.md-grid-ext { background: var(--table-grid-selected-bg) !important; }
+ body .md-table-resize-popover table.md-grid-board td:hover { background: var(--bg-color) !important; }
+ body .md-table-resize-popover table.md-grid-board td:hover>a { background: var(--table-grid-preview-bg) !important; }
+ body .md-table-resize-popover table.md-grid-board td[aria-selected="true"]>a { background: var(--table-grid-preview-bg) !important; }
+ body .md-table-edit .md-grid-board .btn, body .md-table-edit .md-grid-board .btn-default, body .md-table-edit .md-grid-board button, body .md-table-edit .table-grid .btn, body .md-table-edit .table-grid .btn-default, body .md-table-edit .table-grid button { padding: 0 !important; margin: 0 !important; line-height: 1; min-width: 0; min-height: 0; border: 0; background: transparent; box-sizing: border-box; outline: none !important; transform: none !important; width: 100% !important; height: 100% !important; display: block; }
+ body .md-table-resize-popover .md-grid-board-info, body .md-table-edit .md-grid-board .md-grid-board-info, body .md-table-edit .table-grid .md-grid-board-info { display: flex !important; align-items: center; justify-content: center; gap: var(--table-grid-gap); margin-top: 10px !important; font-size: 14px !important; line-height: 1.2 !important; color: var(--text-muted) !important; font-variant-numeric: tabular-nums; }
+ body .md-table-resize-popover .md-grid-board-info> :first-child, body .md-table-resize-popover .md-grid-board-info> :last-child, body .md-table-edit .md-grid-board .md-grid-board-info> :first-child, body .md-table-edit .md-grid-board .md-grid-board-info> :last-child, body .md-table-edit .table-grid .md-grid-board-info> :first-child, body .md-table-edit .table-grid .md-grid-board-info> :last-child { min-width: 2.1em; padding: 0.25em 0.55em; border-radius: 10px; border: 1px solid var(--border-color) !important; background: var(--code-bg-color) !important; color: var(--text-color) !important; font-weight: 700; text-align: center; }
+ body .md-table-resize-popover input { -webkit-appearance: none !important; appearance: none !important; font-size: 14px !important; font-weight: 700 !important; line-height: 2.2em !important; color: var(--text-color) !important; background: var(--code-bg-color) !important; border: 1px solid var(--border-color) !important; border-radius: 10px !important; padding: 0 0.7em !important; width: auto !important; min-width: 2.8em !important; height: 2.2em !important; text-align: center; box-sizing: border-box !important; font-variant-numeric: tabular-nums; box-shadow: none !important; vertical-align: middle !important; }
+ body .md-table-resize-popover input:first-of-type { margin-right: var(--table-grid-gap) !important; }
+ body .md-table-resize-popover input:last-of-type { margin-left: var(--table-grid-gap) !important; }
+ body .md-table-resize-popover input+* { margin-left: var(--table-grid-gap) !important; }
+ body .md-table-resize-popover input[type="number"]::-webkit-outer-spin-button, body .md-table-resize-popover input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+ body .md-table-resize-popover input[type="number"] { -moz-appearance: textfield; }
+
+/* ========================================
+ Images
+ ======================================== */
+body #write img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.5em auto;
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-medium);
+  border: none;
+  outline: none;
+}
+
+body #write .md-image,
+body #write .md-image>img {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+}
+
+body #write .md-image>.md-meta {
+  background: transparent;
+  border: none;
+}
+
+/* ========================================
+ Footnotes / TOC
+ ======================================== */
+body #write .md-footnote {
+  color: var(--primary-color);
+  background-color: var(--footnote-ref-bg);
+  padding: 0 0.3em;
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+body #write .md-def-footnote {
+  margin-top: 2em;
+  padding-top: 1em;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.9em;
+  color: var(--text-subtle);
+}
+
+body #write .md-def-link {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+body #write .md-def-link:hover {
+  color: var(--link-color-hover);
+}
+
+body #write .md-toc {
+  background-color: var(--toc-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-medium);
+  padding: 1.5em;
+  margin: 1.5em 0;
+  box-shadow: var(--shadow-small);
+}
+
+body #write .md-toc a {
+  color: var(--text-color);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  display: inline-block;
+}
+
+body #write .md-toc a:hover {
+  color: var(--primary-color);
+  transform: translateX(0.25em);
+}
+
+/* ========================================
+ Syntax Highlight
+ ======================================== */
+body #write .CodeMirror-selected,
+body #write .CodeMirror-linebackground,
+body #write pre.CodeMirror-line .CodeMirror-linebackground,
+body #write .CodeMirror-code .CodeMirror-activeline,
+body #write .CodeMirror-activeline .CodeMirror-linebackground {
+  background: var(--active-file-bg-color);
+}
+
+body #write .cm-s-inner .cm-comment { color: var(--syntax-comment); font-style: italic; }
+body #write .cm-s-inner .cm-keyword { color: var(--syntax-keyword); font-weight: 600; }
+body #write .cm-s-inner .cm-atom, body #write .cm-s-inner .cm-number { color: var(--syntax-number); }
+body #write .cm-s-inner .cm-def, body #write .cm-s-inner .cm-variable { color: var(--syntax-identifier); }
+body #write .cm-s-inner .cm-variable-2 { color: var(--syntax-variable-2); }
+body #write .cm-s-inner .cm-variable-3 { color: var(--syntax-variable-3); }
+body #write .cm-s-inner .cm-string { color: var(--syntax-string); }
+body #write .cm-s-inner .cm-property { color: var(--primary-color); }
+body #write .cm-s-inner .cm-operator { color: var(--syntax-identifier); }
+body #write .cm-s-inner .cm-tag { color: var(--syntax-tag); }
+body #write .cm-s-inner .cm-attribute { color: var(--syntax-number); }
+body #write .cm-s-inner .cm-meta { color: var(--syntax-comment); }
+body #write .cm-s-inner .cm-builtin { color: var(--syntax-variable-3); }
+body #write .cm-s-inner .cm-quote { color: var(--syntax-string); }
+body #write .cm-s-inner .cm-hr { color: var(--syntax-comment); }
+body #write .cm-s-inner .cm-link { color: var(--primary-color); text-decoration: underline; }
+body #write .cm-s-inner .cm-error { color: var(--syntax-error-text); background: var(--syntax-error-bg); }
+
+/* ========================================
+ Source Code Mode
+ ======================================== */
+#typora-source .cm-header-1 { font-size: 1.625rem; color: var(--text-color); }
+#typora-source .cm-header-2 { font-size: 1.375rem; color: var(--text-color); }
+#typora-source .cm-header-3 { font-size: 1.125rem; color: var(--text-color); }
+#typora-source .cm-header-4 { font-size: 1.0625rem; color: var(--text-color); }
+#typora-source .cm-header-5 { font-size: 1rem; color: var(--text-color); }
+#typora-source .cm-header-6 { font-size: 0.9375rem; color: var(--text-subtle); }
+#typora-source .cm-strong { color: var(--text-color); font-weight: 600; }
+#typora-source .cm-em { color: var(--text-color); font-style: italic; }
+#typora-source .cm-link { color: var(--primary-color); }
+#typora-source .cm-string { color: var(--syntax-string); }
+#typora-source .cm-comment { color: var(--syntax-comment); font-style: italic; }
+
+/* ========================================
+ UI Controls & Sidebar
+ (保留原有的样式定义，使用已修正的变量)
+ ======================================== */
+#outline-dropmenu, #typora-quick-open, #md-searchpanel, .modal-content, .popover, .context-menu { background-color: var(--side-bar-bg-color); border: 1px solid var(--border-color); border-radius: var(--radius-medium); box-shadow: var(--shadow-medium); color: var(--text-color); }
+/* ... (Sidebar styles omitted for brevity, structure unchanged from original file, only referencing vars) ... */
+#typora-sidebar, .sidebar { background: linear-gradient(160deg, var(--sidebar-bg), var(--sidebar-bg-2)); color: var(--sidebar-text); border: 1px solid var(--sidebar-border-strong); border-radius: var(--radius-large); margin: 8px; height: calc(100vh - 16px); max-height: calc(100vh - 16px); padding: 12px 10px 14px; box-shadow: var(--sidebar-shadow); box-sizing: border-box; overflow: hidden; }
+/* ... */
+
+/* ========================================
+  Link Icon
+  ======================================== */
+#write a[href]::before,
+.md-preview-section a[href]::before {
+  content: var(--link-icon-content);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Symbol", sans-serif;
+  font-size: var(--link-icon-size);
+  opacity: var(--link-icon-opacity);
+  color: var(--link-color, inherit);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+#write a[href]:hover::before,
+.md-preview-section a[href]:hover::before {
+  opacity: 1;
+}
+
+#write a[href]:has(img)::before,
+.md-preview-section a[href]:has(img)::before {
+  content: none;
+}
+
+#write a[href^="#"]::before,
+.md-preview-section a[href^="#"]::before {
+  content: none;
+}
+
+/* 按钮链接不显示链接图标（编辑器内 kbd 可能被 span 包裹，用后代匹配） */
+#write a[href]:has(kbd)::before,
+.md-preview-section a[href]:has(kbd)::before {
+  content: none;
+}
+
+/* ========================================
+  Buttons & Keyboard Keys
+  语法：
+    [<kbd>按钮</kbd>](url)      → 标准按钮（实心）
+    *[<kbd>按钮</kbd>](url)     → 次按钮（描边）
+    **[<kbd>按钮</kbd>](url)**  → 超级按钮（深色）
+  独立一行仅由按钮链接组成时自动居中
+  ======================================== */
+:root {
+  --btn-bg: var(--primary-color);
+  --btn-bg-hover: var(--primary-color-hover);
+  --btn-text: #ffffff;
+  --btn-secondary-bg-hover: #d9775714;
+  --btn-super-bg: var(--card-important-bg);
+  --btn-super-hover-bg: var(--primary-color-hover);
+}
+
+/* 键盘按键（不在链接内的 kbd） */
+#write kbd {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--code-text-color);
+  background: var(--code-bg-color);
+  border: 1px solid var(--border-color);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-small);
+  padding: 0.1em 0.45em;
+  box-shadow: none;
+}
+
+/* 按钮基座：链接内的 kbd */
+#write a kbd {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 0.9em;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1;
+  color: var(--btn-text);
+  background: var(--btn-bg);
+  border: none;
+  border-radius: var(--radius-medium);
+  padding: 0.5em 1em;
+  box-shadow: var(--shadow-small);
+  transition: var(--transition-fast);
+}
+
+#write a kbd:hover {
+  background: var(--btn-bg-hover);
+}
+
+#write a kbd:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* 次按钮：斜体包裹（编辑器内 em 被替换为 span[md-inline=em]，导出为 em） */
+#write em a kbd,
+#write span[md-inline=em] a kbd {
+  color: var(--btn-bg);
+  background: transparent;
+  border: 1.5px solid var(--btn-bg);
+  box-shadow: none;
+}
+
+#write em a kbd:hover,
+#write span[md-inline=em] a kbd:hover {
+  color: var(--btn-bg-hover);
+  border-color: var(--btn-bg-hover);
+  background: var(--btn-secondary-bg-hover);
+}
+
+/* 超级按钮：粗体包裹（同上，编辑器内为 span[md-inline=strong]） */
+#write strong a kbd,
+#write span[md-inline=strong] a kbd {
+  color: var(--btn-text);
+  background: var(--btn-super-bg);
+  box-shadow: inset 0 0 0 1px #d9775740, var(--shadow-small);
+}
+
+#write strong a kbd:hover,
+#write span[md-inline=strong] a kbd:hover {
+  background: var(--btn-super-hover-bg);
+  box-shadow: none;
+}
+
+#write strong a kbd:active,
+#write span[md-inline=strong] a kbd:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 0 0 1px #d9775740;
+}
+
+/* 整行只有按钮链接（含斜体/粗体包裹）时居中
+   双套选择器：编辑器 DOM 有 span[md-inline]/span.md-link 包裹，导出 DOM 为 em/strong/a
+   （编辑器/导出双套选择器） */
+#write p:has(> :is(span[md-inline=em], span[md-inline=strong], .md-link):only-child a kbd),
+#write p:has(> :is(span[md-inline=em], span[md-inline=strong], .md-link):first-child ~ :is(span[md-inline=em], span[md-inline=strong], .md-link):last-child a kbd),
+#write p:has(> :is(em, strong, a):only-child :is(kbd, a kbd)),
+#write p:has(> :is(em, strong, a):first-child ~ :is(em, strong, a):last-child :is(kbd, a kbd)) {
+  text-align: center;
+}
+
+/* ========================================
+  Column Layout (hr + blockquote 分栏)
+  语法：N 个 --- 后跟 N+1 个连续引用块/Callout = N+1 栏
+  例：--- + 引用块A + 引用块B = 双栏
+  注：选择器带 body 前缀以对齐基础引用块样式的特异性
+
+  双轨实现（2026-10-05 等高改造）：
+  · 基线轨（回落）：inline-block 排版，各栏高度随内容（不等高）。
+  · 现代轨：@supports container-type 通过时，成员统一 table-cell 化。
+    连续的 table-cell 兄弟被浏览器打包成匿名表格行，同行天然等高。
+    关键坑：匿名表格 width:auto 会收缩包裹，cell 的百分比宽度相对
+    表格盒而非 #write（循环依赖，栏宽失控）——故成员宽度用容器查询
+    单位 cqw（解析即绝对长度，相对 #write 内容宽），Σcell = 100cqw
+    恰好占满正文，布局确定。hr 充当「间隔 cell」（隐形占 2cqw 间距）。
+    cell 无 margin，分栏组上下间距交给相邻块自身的 margin。
+  ======================================== */
+/* ---- 组间断行（两轨共用）----
+   两组分栏直接相邻（前组末成员 + 后组组首 hr）时，组首 hr 须保持
+   块级隐形：块级元素会打断连续 cell 序列，把两个匿名表格分成两行
+   （基线轨下它本就是普通的隐形分隔块，行为一致）。
+   若组首 hr 也 cell 化，前后两组会融成一行导致栏宽全乱。
+   注意 :has() 只能向后看（:has(+ 成员) 是「后继是成员」），
+   「前置是成员」须用前缀组合器 :is(成员) + hr 表达；
+   本规则特异性 (0,3,1) 高于触发判定 (0,2,1)，故能以 display: block
+   把组首 hr 覆盖回块级（触发判定将其 cell 化）。 */
+body #write :is(blockquote, .md-alert) + :is(hr, .md-hr):where(:has(+ :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
+body #write :is(blockquote, .md-alert) + :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
+body #write :is(blockquote, .md-alert) + :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
+body #write :is(blockquote, .md-alert) + :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
+body #write :is(blockquote, .md-alert) + :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))) {
+  display: block;
+  visibility: hidden;
+  border: none;
+  margin: 0 !important;
+  padding: 0;
+}
+
+/* ---- 分栏触发判定（hr 隐藏，基线轨）----
+   有效分栏 = 分隔线组 + 紧随其后的 ≥2 个连续引用块/Callout。
+   单个引用块（正文里「分割线 + 引言」的常见写法）不触发：
+   分隔线正常显示、引用块保持整宽。
+   组内每条分隔线都须隐藏 → 按 hr 后继结构枚举 5 种模式
+   （倒数第 1~5 条 hr 各命中一种，最多 4 条 = 五栏）。
+   本规则不含前置守卫：hr 紧跟在成员之后时（两组相邻的组首 hr）
+   由上方「组间断行」规则以更高特异性覆盖回块级。
+   :where() 包裹 :has() 守卫：贡献 0 特异性，避免抬高规则排序。
+   装饰符 ✦ 无需单独处理：visibility/display 不渲染即全隐。 */
+body #write :is(hr, .md-hr):where(:has(+ :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
+body #write :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
+body #write :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
+body #write :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
+body #write :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))) {
+  visibility: hidden;
+  border: none;
+  margin: 0 !important;
+  padding: 0;
+}
+
+/* ---- 基线轨成员（inline-block，旧内核回落）----
+   成员一须带「后面还有第二个引用块」守卫，否则单个引用块会被误判成半宽 */
+body #write :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))),
+body #write :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 49%;
+  min-width: 49%;
+  box-sizing: border-box;
+  margin: 0.35rem 0;
+}
+
+body #write :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
+  margin-left: 2% !important;
+}
+
+/* ---- 现代轨：匿名表格等高 ----
+   container-type 使 #write 成为查询容器，cqw 相对其内容宽（解析即
+   绝对长度），表格按 Σcell 恰好占满正文，布局确定。
+   间距实现：Markdown 语法决定触发 hr 全部排在成员之前（行首），
+   hr 做「间隔 cell」只会把空隙堆到行首 → 直接 display:none 移除；
+   栏间间距改由非组首成员的透明 border-left（2cqw）承担。
+   彩条/描边：组首成员的 border 保持类型规则原样（blockquote 彩条、
+   md-alert 描边均不受影响）；非组首成员的 border-left 被透明间距
+   占用，彩条（blockquote）与描边（md-alert，左右下三向）改由
+   inset box-shadow 绘制，颜色统一走 --callout-color（各类型卡片
+   已在类型规则里覆盖为自己的描边色）。
+   宽度：组首 width=卡面宽（49/32/23.5/18.4cqw），非组首 width=卡面
+   +2cqw（透明 border 占 2cqw）→ 卡面全员等宽，占位总和=100cqw。
+   组首/非组首集合互斥（组首前置是 hr，其余成员前置是成员）。
+   基线的 margin 在 table-cell 下天然失效，组首/非组首链长不同、
+   特异性随链长递增，多栏规则自动压过多栏规则（与基线轨同序）。 */
+@supports (container-type: inline-size) {
+  #write {
+    container-type: inline-size;
+  }
+
+  /* 组内 hr 全部移出（触发判定 5 模式，与基线轨同一选择器列表）；
+     组首 hr（两组相邻时）由「组间断行」规则以更高特异性覆盖回块级 */
+  body #write :is(hr, .md-hr):where(:has(+ :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
+  body #write :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
+  body #write :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
+  body #write :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
+  body #write :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))) {
+    display: none;
+  }
+
+  /* 成员公共：cell 化（同行等高）+ 背景不进透明间距区。
+     彩条/描边阴影由下方按成员类型分支绘制（blockquote=彩条、
+     md-alert=描边），组首成员的 border 保持各类型规则原样。
+     选择器列表 = 基线轨各档成员的并集 */
+  body #write :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))),
+  body #write :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
+    display: table-cell;
+    vertical-align: top;
+    background-clip: padding-box;
+  }
+
+  /* 组首成员（前置是触发 hr）：无 border，width = 卡面宽 */
+  body #write :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))) {
+    width: 49cqw;
+    max-width: 49cqw;
+    min-width: 49cqw;
+  }
+
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))) {
+    width: 32cqw;
+    max-width: 32cqw;
+    min-width: 32cqw;
+  }
+
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))) {
+    width: 23.5cqw;
+    max-width: 23.5cqw;
+    min-width: 23.5cqw;
+  }
+
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))) {
+    width: 18.4cqw;
+    max-width: 18.4cqw;
+    min-width: 18.4cqw;
+  }
+
+  /* 非组首成员（前置是成员）：透明 border-left = 栏间间距，
+     width = 卡面宽 + 2cqw（border-box 含透明 border）→ 卡面等宽 */
+  body #write :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
+    border-left: 2cqw solid transparent;
+    width: 51cqw;
+    max-width: 51cqw;
+    min-width: 51cqw;
+  }
+
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
+    border-left: 2cqw solid transparent;
+    width: 34cqw;
+    max-width: 34cqw;
+    min-width: 34cqw;
+  }
+
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
+    border-left: 2cqw solid transparent;
+    width: 25.5cqw;
+    max-width: 25.5cqw;
+    min-width: 25.5cqw;
+  }
+
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
+    border-left: 2cqw solid transparent;
+    width: 20.4cqw;
+    max-width: 20.4cqw;
+    min-width: 20.4cqw;
+  }
+
+  /* 非组首成员的视觉分支（shadow 随成员类型分绘，组首由类型/基础规则自绘）：
+     blockquote 成员 = inset 左彩条（补回被透明间距占用的 border 彩条）；
+     md-alert 成员 = 描边三向改 inset 绘制（左边描边让位给 2cqw 间距，
+     顶边描边保留原色不动，important 的 3px 顶条因此无损）。
+     选择器 = 各档非组首链、被选槽按类型限定，与其他规则互不误伤。 */
+  body #write :is(hr, .md-hr) + :is(blockquote, .md-alert) + blockquote,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + blockquote,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + blockquote,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + blockquote,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + blockquote,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + blockquote,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + blockquote,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + blockquote,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + blockquote,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + blockquote {
+    box-shadow: inset 4px 0 0 0 var(--callout-color), var(--shadow-small);
+  }
+
+  body #write :is(hr, .md-hr) + :is(blockquote, .md-alert) + .md-alert,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + .md-alert,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + .md-alert,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + .md-alert,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + .md-alert,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + .md-alert,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + .md-alert,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + .md-alert,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + .md-alert,
+  body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + .md-alert {
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    box-shadow: inset 1.5px 0 0 0 var(--callout-color), inset -1.5px 0 0 0 var(--callout-color), inset 0 -1.5px 0 0 var(--callout-color), var(--shadow-small);
+  }
+}
+
+/* ========================================
+  Plugin UI（配合 matoujie-plugin.txt，仅导出 HTML 后生效）
+  ======================================== */
+:root {
+  --tab-active-text: #ffffff;
+}
+
+/* ---- 页签组 ---- */
+.mj-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+  margin-top: 1.5em;
+}
+
+.mj-tab-btn {
+  font-family: var(--font-body);
+  font-size: 0.85em;
+  line-height: 1;
+  padding: 0.4em 1em;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.mj-tab-btn:hover {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.mj-tab-btn:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+.mj-tab-btn[aria-selected="true"] {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--tab-active-text);
+}
+
+.mj-tab-panel {
+  margin-top: 1em;
+}
+
+.mj-tab-panel:not(.mj-active) {
+  display: none;
+}
+
+/* ---- 代码块增强（复制 / 折叠） ---- */
+.mj-code {
+  position: relative;
+}
+
+.mj-code > pre {
+  position: relative;
+  margin: 1.5em 0;
+}
+
+.mj-code-copy {
+  position: absolute;
+  top: 0.6em;
+  right: 0.6em;
+  z-index: 5;
+  font-family: var(--font-body);
+  font-size: 0.72em;
+  line-height: 1;
+  padding: 0.45em 0.9em;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-color);
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: var(--transition-fast);
+}
+
+.mj-code:hover .mj-code-copy,
+.mj-code-copy:focus-visible {
+  opacity: 1;
+}
+
+.mj-code-copy:hover {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.mj-code-copy.mj-code-copy-done {
+  color: var(--callout-tip);
+  border-color: var(--callout-tip);
+}
+
+.mj-code-toggle {
+  display: block;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.75em;
+  padding: 0.4em 0;
+  border: none;
+  border-radius: 0 0 var(--radius-small) var(--radius-small);
+  background: var(--code-bg-color);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.mj-code-toggle:hover {
+  color: var(--primary-color);
+}
+
+/* 折叠：编辑器（pre.md-fences 直接加类）与导出（wrapper 内）通用 */
+pre.mj-folded {
+  position: relative;
+  max-height: 32em;
+  overflow: hidden;
+}
+
+pre.mj-folded::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4.5em;
+  background: linear-gradient(180deg, transparent, var(--code-bg-color));
+  pointer-events: none;
+}
+
+/* ---- 编辑器内代码块工具按钮（matoujie-editor.js） ---- */
+pre.md-fences.mj-has-tools {
+  position: relative;
+}
+
+.mj-editor-tools {
+  position: absolute;
+  top: 0.3em;
+  right: 0.5em;
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: var(--transition-fast);
+}
+
+pre.md-fences:hover .mj-editor-tools,
+.mj-editor-tools:hover {
+  opacity: 1;
+}
+
+/* 复用导出侧 .mj-code-copy 的视觉样式，仅在编辑器容器内覆盖定位 */
+.mj-editor-tools .mj-code-copy {
+  position: static;
+  opacity: 1;
+  border-color: var(--border-color);
+  background: var(--bg-color);
+}
+
+.mj-code-fold {
+  font-family: var(--font-body);
+  font-size: 0.72em;
+  line-height: 1;
+  padding: 0.45em 0.9em;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-color);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.mj-code-fold:hover {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* ---- 编辑器内页签标记提示（_^tab^_） ---- */
+#write em > sup,
+#write span[md-inline=em] sup {
+  border: 1px dashed var(--primary-color);
+  border-radius: 999px;
+  padding: 0 0.5em;
+  color: var(--primary-color);
+  opacity: 0.75;
+}
+
+/* ========================================
+  Print
+  ======================================== */
+@media print {
+  .typora-export * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #write {
+    padding: 20px;
+    max-width: 100%;
+  }
+
+  /* 标题不落单（不作为页面最后一个元素） */
+  #write h1,
+  #write h2,
+  #write h3,
+  #write h4,
+  #write h5,
+  #write h6 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* 长代码块：允许自动换行 + 跨页，防止横向溢出裁切与内容丢失 */
+  #write pre {
+    page-break-inside: auto;
+    break-inside: auto;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  #write pre code {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  /* 长表格：允许跨页，表头在每页重复，单行不断开 */
+  #write table {
+    page-break-inside: auto;
+    break-inside: auto;
+  }
+
+  #write thead {
+    display: table-header-group;
+  }
+
+  #write tfoot {
+    display: table-footer-group;
+  }
+
+  /* 整块内容尽量不跨页（超页高时浏览器仍会强制分页，不会丢内容） */
+  #write img,
+  #write tr,
+  #write li,
+  #write blockquote {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  #write a[href]::before,
+  .md-preview-section a[href]::before {
+    content: none !important;
+  }
+
+  /* 打印时页签全部展开、隐藏页签栏与面包屑；长代码展开、隐藏复制/折叠按钮 */
+  .mj-tab-panel:not(.mj-active) {
+    display: revert !important;
+  }
+
+  .mj-tab-bar,
+  .mj-code-copy,
+  .mj-code-toggle {
+    display: none !important;
+  }
+
+  pre.mj-folded {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  pre.mj-folded::after {
+    display: none;
+  }
+}

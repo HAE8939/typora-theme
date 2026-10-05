@@ -655,6 +655,7 @@ body #write blockquote cite {
 
 /* ---- Feature Card (via [!IMPORTANT]) ---- */
 body #write .md-alert.md-alert-important {
+  --callout-color: var(--card-important-border);
   background: var(--card-important-bg);
   border-left: none;
   border-top: 3px solid var(--card-important-border);
@@ -695,6 +696,7 @@ body #write .md-alert.md-alert-important a {
 /* ---- Info Card (via [!NOTE]) ---- */
 /* [Fix] 使用专用变量 */
 body #write .md-alert.md-alert-note {
+  --callout-color: var(--card-note-border);
   background: var(--card-note-bg);
   border-left: none;
   border: 1.5px solid var(--card-note-border);
@@ -732,6 +734,7 @@ body #write .md-alert.md-alert-note p {
 /* ---- Tip Card (via [!TIP]) ---- */
 /* 标准 callout 语言：语义绿 + 色条 + 可见标题 + 正文层次（与 NOTE/CAUTION 一致） */
 body #write .md-alert.md-alert-tip {
+  --callout-color: var(--card-tip-border);
   background: var(--card-tip-bg);
   border-left: none;
   border: 1.5px solid var(--card-tip-border);
@@ -769,6 +772,7 @@ body #write .md-alert.md-alert-tip p {
 /* ---- Warning Card (via [!WARNING]) ---- */
 /* 标准 callout 语言：语义琥珀 + 色条 + 可见「⚠ WARNING」标题 + 正文层次 */
 body #write .md-alert.md-alert-warning {
+  --callout-color: var(--card-warning-border);
   background: var(--card-warning-bg);
   border-left: none;
   border: 1.5px solid var(--card-warning-border);
@@ -805,6 +809,7 @@ body #write .md-alert.md-alert-warning p {
 
 /* ---- Danger Card (via [!CAUTION]) ---- */
 body #write .md-alert.md-alert-caution {
+  --callout-color: var(--card-caution-border);
   background: var(--card-caution-bg);
   border-left: none;
   border: 1.5px solid var(--card-caution-border);
@@ -1201,103 +1206,6 @@ body #write .cm-s-inner .cm-error { color: var(--syntax-error-text); background:
 #write p:has(> :is(em, strong, a):only-child :is(kbd, a kbd)),
 #write p:has(> :is(em, strong, a):first-child ~ :is(em, strong, a):last-child :is(kbd, a kbd)) {
   text-align: center;
-}
-
-/* ========================================
-  Column Layout (hr + blockquote 分栏)
-  语法：N 个 --- 后跟 N+1 个连续引用块/Callout = N+1 栏
-  例：--- + 引用块A + 引用块B = 双栏
-  注：选择器带 body 前缀以对齐基础引用块样式的特异性
-  ======================================== */
-/* ---- 分栏触发判定 ----
-   有效分栏 = 分隔线组 + 紧随其后的 ≥2 个连续引用块/Callout。
-   单个引用块（正文里「分割线 + 引言」的常见写法）不触发：
-   分隔线正常显示、引用块保持整宽。
-   组内每条分隔线都须隐藏 → 按前置 hr 条数枚举（最多 4 条 = 五栏）。
-   :where() 包裹 :has() 守卫：贡献 0 特异性，避免压过 3/4/5 栏链式规则。
-   装饰符 ✦ 无需单独处理：visibility 会被 ::after 继承。 */
-body #write :is(hr, .md-hr):where(:has(+ :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
-body #write :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
-body #write :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
-body #write :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))),
-body #write :is(hr, .md-hr):where(:has(+ :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert))) {
-  visibility: hidden;
-  border: none;
-  margin: 0 !important;
-  padding: 0;
-}
-
-/* ---- 双栏（49 * 2 + 2 = 100）----
-   成员一须带「后面还有第二个引用块」守卫，否则单个引用块会被误判成半宽 */
-body #write :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))),
-body #write :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
-  display: inline-block;
-  vertical-align: top;
-  max-width: 49%;
-  min-width: 49%;
-  box-sizing: border-box;
-  margin: 0.35rem 0;
-}
-
-body #write :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
-  margin-left: 2% !important;
-}
-
-/* ---- 三栏（32 * 3 + 2 * 2 = 100）---- */
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
-  display: inline-block;
-  vertical-align: top;
-  max-width: 32%;
-  min-width: 32%;
-  box-sizing: border-box;
-  margin: 0.35rem 0;
-}
-
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
-  margin-left: 2% !important;
-}
-
-/* ---- 四栏（23.5 * 4 + 2 * 3 = 100）---- */
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
-  display: inline-block;
-  vertical-align: top;
-  max-width: 23.5%;
-  min-width: 23.5%;
-  box-sizing: border-box;
-  margin: 0.35rem 0;
-}
-
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
-  margin-left: 2% !important;
-}
-
-/* ---- 五栏（19.2 * 5 + 1 * 4 = 100）---- */
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert):where(:has(+ :is(blockquote, .md-alert))),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
-  display: inline-block;
-  vertical-align: top;
-  max-width: 19.2%;
-  min-width: 19.2%;
-  box-sizing: border-box;
-  margin: 0.35rem 0;
-}
-
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert),
-body #write :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(hr, .md-hr) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) + :is(blockquote, .md-alert) {
-  margin-left: 1% !important;
 }
 
 /* ========================================

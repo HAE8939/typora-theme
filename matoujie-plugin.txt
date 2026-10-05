@@ -8,7 +8,7 @@
  *   3. 长代码块折叠 — 超过 foldLines 行的代码块默认折叠，可展开/收起
  *
  * 接入：Typora「偏好设置 → 导出 → HTML → 在 </body> 中添加」粘贴本文件全文即可
- *       （本文件已含 <script> 包裹；该输入框插入的是 HTML 片段，裸 JS 不会执行）。
+ *       （本文件自带 script 标签包裹；该输入框插入的是 HTML 片段，裸 JS 不会执行）。
  * 实现为本主题独立轻量版。
  */
 (function () {
@@ -48,6 +48,18 @@
     return ok;
   }
 
+  /* 导出 HTML 的代码块是 CodeMirror 结构（每行一个 pre.CodeMirror-line，
+     textContent 无换行符）——行文本与行数都按元素拼接，与编辑器脚本同款 */
+  function lineText(pre) {
+    var lines = pre.querySelectorAll('.CodeMirror-line');
+    if (lines.length) {
+      var arr = [];
+      Array.prototype.forEach.call(lines, function (l) { arr.push(l.textContent); });
+      return arr.join('\n');
+    }
+    return pre.textContent;
+  }
+
   function enhanceCode(pre) {
     if (pre.dataset.mjCode) return; // 防重复处理
     pre.dataset.mjCode = '1';
@@ -57,8 +69,7 @@
     pre.parentNode.insertBefore(wrap, pre);
     wrap.appendChild(pre);
 
-    var code = pre.querySelector('code');
-    var text = (code || pre).textContent;
+    var text = lineText(pre);
 
     // 复制按钮
     var btn = document.createElement('button');
