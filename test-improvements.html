@@ -27,9 +27,11 @@
     }
   </style>
 </head>
-<body id="write">
+<body>
+<div id="write">
 
 <h1>Matoujie 主题 10 项改进 — 验证测试</h1>
+<p style="color:#6b6b62;font-size:0.9em;">手写夹具：#write 必须是 body 的后代，否则所有 <code>body #write ...</code> 规则静默失效。精确结论仍应以真实导出件为准。</p>
 
 <!-- 测试 #1: 键盘键样式区分 -->
 <div class="test-section">
@@ -77,10 +79,11 @@
     <p>这是第一层引用内容。</p>
     <blockquote>
       <p><strong>二级引用</strong></p>
-      <p>这是第二层引用，应使用主色边框，透明度递减。</p>
+      <p>这是第二层引用：浅暖米底、Clay 竖线、无圆角无阴影（方案 C 纸叠层）。行内代码 <code>this is code style</code> 应为半透暖白底。</p>
       <blockquote>
         <p><strong>三级引用</strong></p>
-        <p>这是第三层引用，边框应为浅灰色，透明度进一步递减。层级应清晰可辨。</p>
+        <p>这是第三层引用：底色再深一档、竖线转深琥珀，三层正文都保持完整可读性（不用 opacity）。</p>
+        <p>此处的行内代码 <code>this is code style</code> 应仍能与底色分辨开。</p>
       </blockquote>
     </blockquote>
   </blockquote>
@@ -89,6 +92,7 @@
 <!-- 测试 #6: Warning/Caution 语义正确 -->
 <div class="test-section">
   <div class="test-title">测试 #6：Warning/Caution 语义与颜色</div>
+  <p style="font-size:0.9em;color:#6b6b62;">注意：卡片读的是 <code>--card-*-border / --card-*-bg</code>，不是 <code>--callout-*</code>；两者必须一致才能体现等级。</p>
 
   <div class="md-alert md-alert-caution">
     <p class="md-alert-text">CAUTION</p>
@@ -136,7 +140,7 @@
 <!-- 测试 #10: 页签功能已移除 -->
 <div class="test-section">
   <div class="test-title">测试 #10：页签功能移除</div>
-  <p>页签标签功能已移除（仅在导出 HTML 中有效，使用场景有限）</p>
+  <p>页签标签功能已从 CSS 与 <code>matoujie-plugin.txt</code> 双向移除（仅导出 HTML 中有效，使用场景有限）。</p>
   <p>代码块增强功能（复制 / 折叠）仍保留并由插件提供。</p>
 </div>
 
@@ -151,5 +155,6 @@
 </code></pre>
 </div>
 
+</div>
 </body>
 </html>

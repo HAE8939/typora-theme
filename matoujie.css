@@ -212,17 +212,40 @@
   --blockquote-border-color: #d8a06f;
   --blockquote-bg: #f5efe7;
   
-  /* Callout tokens */
+  /* Callout tokens — 语义等级：CAUTION(警告/琥珀) < WARNING(危险/红)
+     卡片配色统一从此处取值，勿在 --card-* 中硬编码色值 */
   --callout-note: #3a6fd4;
   --callout-note-bg: #3a6fd41a;
   --callout-caution: #c46e1a;
-  --callout-caution-bg: #c46e1a1a;
   --callout-tip: #1a8c45;
-  --callout-tip-bg: #1a8c451a;
-  --callout-important: #6e35d4;
-  --callout-important-bg: #6e35d41a;
   --callout-warning: #c93030;
-  --callout-warning-bg: #c930301a;
+
+  /* Callout / 引用内行内代码 — 语义淡染，不用中性灰。
+     底色取该卡片语义色的低透明叠加，描边同色稍强；换配色只改这一组值。
+     Important 刻意用暖白半透明底：深色卡片上比 Clay 暗底辨识度更高 */
+  --alert-code-bg-quote: #d8a06f26;
+  --alert-code-border-quote: #d8a06f4d;
+  --alert-code-bg-note: #d9775726;
+  --alert-code-border-note: #d977574d;
+  --alert-code-bg-tip: #1a8c4526;
+  --alert-code-border-tip: #1a8c454d;
+  --alert-code-bg-warning: #c9303026;
+  --alert-code-border-warning: #c930304d;
+  --alert-code-bg-caution: #c46e1a26;
+  --alert-code-border-caution: #c46e1a4d;
+  --alert-code-bg-important: #f0ede61f;
+  --alert-code-border-important: #d9775773;
+
+  /* 多层引用 — 方案 C「纸叠层」+ 解法 ② 半透暖白行内代码。
+     嵌套层底色逐级加深，但半透明琥珀 code 底与之同色系，三级对比度会从 1.102 掉到 1.070，
+     所以嵌套层的 code 改用暖白半透底，越深越清楚（二级 1.196 / 三级 1.286）。
+     换配色只改这一组值 */
+  --quote-l2-bg: #efe3d3;
+  --quote-l3-bg: #e8d9c4;
+  --quote-l2-bar: #d97757;
+  --quote-l3-bar: #c46e1a;
+  --quote-nested-code-bg: #fffdfacc;
+  --quote-nested-code-border: #d977574d;
 
   /* [New] UI Card Extensions Tokens - 完全解耦，避免硬编码 */
   --card-important-bg: #141413;          
@@ -236,11 +259,11 @@
   --card-tip-bg: #eef5ef;                /* Tip Card 背景（浅绿） */
   --card-tip-border: var(--callout-tip);
 
-  --card-warning-bg: #fbf3e7;            /* Warning Card 背景（浅琥珀） */
+  --card-warning-bg: #fdf2f2;            /* Warning Card 背景（浅红，危险级） */
   --card-warning-border: var(--callout-warning);
   
-  --card-caution-bg: #fdf2f2;            
-  --card-caution-border: #c93030;        
+  --card-caution-bg: #fbf3e7;            /* Caution Card 背景（浅琥珀，警告级） */
+  --card-caution-border: var(--callout-caution);
 
   /* Tables / Footnotes / TOC */
   --table-row-hover-bg: #d977570a;
@@ -604,7 +627,8 @@ body #write sub {
   color: var(--code-text-color);
 }
 
-/* 数学公式块 — 不应显示代码框样式 */
+/* 数学公式块 — 不应显示代码框样式。
+   行内公式由 MathJax 的 mjx-container(SVG) 渲染，不走 code 样式，无需覆盖 */
 #write .mathjax-block,
 #write [mdtype="math_block"] {
   background-color: transparent;
@@ -614,17 +638,9 @@ body #write sub {
   color: var(--text-color);
 }
 
-/* 内联数学公式 — 移除代码框样式 */
-#write .md-math-inline {
-  background-color: transparent;
-  border: none;
-  padding: 0;
-  color: var(--text-color);
-}
-
-/* 图表/Mermaid 样式优化 */
+/* 图表/Mermaid 容器 — 渐变取主题变量，避免硬编码色值 */
 #write .md-diagram-panel {
-  background: linear-gradient(135deg, #faf9f5 0%, #f3f0e8 100%);
+  background: linear-gradient(135deg, var(--bg-color) 0%, var(--code-bg-color) 100%);
   border: 1.5px solid var(--border-color);
   border-radius: var(--radius-large);
   padding: 1.5em;
@@ -644,26 +660,36 @@ body #write sub {
 body #write blockquote {
   --callout-color: var(--blockquote-border-color);
   --callout-bg: var(--blockquote-bg);
+  --mj-code-bg: var(--alert-code-bg-quote);
+  --mj-code-border: var(--alert-code-border-quote);
 }
 
-/* 多层引用 — 递进式缩进与左边框 */
+/* 多层引用 — 方案 C「纸叠层」：保留浅底，去掉圆角与阴影，底色逐级加深。
+   不用 opacity：透明度会叠加作用于整棵子树，三层正文会衰减到约 0.64，可读性下降。
+   二级规则里覆写 --mj-code-*（解法 ②）：半透明琥珀底与暖米底同色系，三级几乎融入底色，
+   换成半透暖白后层级越深越清楚。三级及更深沿用同一组变量与三级底色 */
 body #write blockquote blockquote {
-  margin-left: 1em;
-  margin-right: 0;
-  padding-left: 1em;
-  border-left: 3px solid var(--primary-color);
-  opacity: 0.85;
+  margin: 0.7rem 0 0.7rem 0.9em;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--quote-l2-bar);
+  background: var(--quote-l2-bg);
+  border-radius: 0;
+  box-shadow: none;
+  --mj-code-bg: var(--quote-nested-code-bg);
+  --mj-code-border: var(--quote-nested-code-border);
 }
 
 body #write blockquote blockquote blockquote {
-  border-left-color: var(--text-faint);
-  opacity: 0.75;
+  border-left-color: var(--quote-l3-bar);
+  background: var(--quote-l3-bg);
 }
 
 body #write .md-alert,
 .md-alert {
   --callout-color: var(--callout-note);
   --callout-bg: var(--callout-note-bg);
+  --mj-code-bg: var(--alert-code-bg-note);
+  --mj-code-border: var(--alert-code-border-note);
 }
 
 body #write blockquote,
@@ -686,14 +712,23 @@ body #write .md-alert p,
   color: inherit;
 }
 
-/* Callout 卡片内代码块 — 增强识别度 */
+/* 引用 / Callout 内的行内代码 — 语义淡染，不用中性灰。
+   底色/描边由各卡片规则的 --mj-code-* 提供；未定义的类型回退到主题暖米色。
+   color: inherit 让深色 Feature 卡片内继承浅色文字 */
 body #write .md-alert code,
 body #write blockquote code {
-  background-color: rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  color: var(--text-color);
+  background-color: var(--mj-code-bg, var(--code-bg-color));
+  border: 1px solid var(--mj-code-border, var(--border-color));
+  color: inherit;
   font-weight: 500;
   padding: 0.3em 0.5em;
+}
+
+/* 深色 Feature 卡片内的键盘键 — 反相，避免深底压深键；链接内 kbd 是按钮，不在此列 */
+body #write .md-alert.md-alert-important kbd:not(a kbd) {
+  background: var(--card-important-text);
+  border-color: var(--card-important-text);
+  color: var(--card-important-bg);
 }
 
 body #write blockquote cite {
@@ -708,6 +743,8 @@ body #write blockquote cite {
 /* ---- Feature Card (via [!IMPORTANT]) ---- */
 body #write .md-alert.md-alert-important {
   --callout-color: var(--card-important-border);
+  --mj-code-bg: var(--alert-code-bg-important);
+  --mj-code-border: var(--alert-code-border-important);
   background: var(--card-important-bg);
   border-left: none;
   border-top: 3px solid var(--card-important-border);
@@ -749,6 +786,8 @@ body #write .md-alert.md-alert-important a {
 /* [Fix] 使用专用变量 */
 body #write .md-alert.md-alert-note {
   --callout-color: var(--card-note-border);
+  --mj-code-bg: var(--alert-code-bg-note);
+  --mj-code-border: var(--alert-code-border-note);
   background: var(--card-note-bg);
   border-left: none;
   border: 1.5px solid var(--card-note-border);
@@ -787,6 +826,8 @@ body #write .md-alert.md-alert-note p {
 /* 标准 callout 语言：语义绿 + 色条 + 可见标题 + 正文层次（与 NOTE/CAUTION 一致） */
 body #write .md-alert.md-alert-tip {
   --callout-color: var(--card-tip-border);
+  --mj-code-bg: var(--alert-code-bg-tip);
+  --mj-code-border: var(--alert-code-border-tip);
   background: var(--card-tip-bg);
   border-left: none;
   border: 1.5px solid var(--card-tip-border);
@@ -825,6 +866,8 @@ body #write .md-alert.md-alert-tip p {
 /* 标准 callout 语言：语义琥珀 + 色条 + 可见「⚠ WARNING」标题 + 正文层次 */
 body #write .md-alert.md-alert-warning {
   --callout-color: var(--card-warning-border);
+  --mj-code-bg: var(--alert-code-bg-warning);
+  --mj-code-border: var(--alert-code-border-warning);
   background: var(--card-warning-bg);
   border-left: none;
   border: 1.5px solid var(--card-warning-border);
@@ -862,6 +905,8 @@ body #write .md-alert.md-alert-warning p {
 /* ---- Danger Card (via [!CAUTION]) ---- */
 body #write .md-alert.md-alert-caution {
   --callout-color: var(--card-caution-border);
+  --mj-code-bg: var(--alert-code-bg-caution);
+  --mj-code-border: var(--alert-code-border-caution);
   background: var(--card-caution-bg);
   border-left: none;
   border: 1.5px solid var(--card-caution-border);
@@ -1172,7 +1217,7 @@ body #write .cm-s-inner .cm-error { color: var(--syntax-error-text); background:
 #write kbd {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  color: #ffffff;
+  color: var(--btn-text);
   background: var(--text-color);
   border: 1px solid var(--text-color);
   border-bottom-width: 2px;
@@ -1412,12 +1457,7 @@ pre.md-fences:hover .mj-editor-tools,
     content: none !important;
   }
 
-  /* 打印时页签全部展开、隐藏页签栏与面包屑；长代码展开、隐藏复制/折叠按钮 */
-  .mj-tab-panel:not(.mj-active) {
-    display: revert !important;
-  }
-
-  .mj-tab-bar,
+  /* 打印时长代码展开、隐藏复制/折叠按钮 */
   .mj-code-copy,
   .mj-code-toggle {
     display: none !important;

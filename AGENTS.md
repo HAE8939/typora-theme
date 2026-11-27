@@ -5,13 +5,19 @@
 ## 架构
 
 - 主题本体 `matoujie.css`：@font-face（unicode-range 中西文隔离）→ `:root` 变量层 → `#write` 排版 → 各元素段。无 JS。
-- 2026-09-28 参考开源主题借鉴三项（纯 CSS，已落地）：按钮链接、PDF 导出优化。语法见 `theme-demo.md` 第 12~13 节。分栏排版已于 2026-10-05 整体移除（见下）。
-- 2026-09-28 二期：`matoujie-plugin.txt`（自研轻量 JS，源文件即分发文件，自带 `<script>` 包裹）提供三项导出增强：页签组（`*tab*` 标记）、代码块复制按钮、长代码折叠（阈值在插件顶部 CONFIG）。接入 = 复制全文粘贴到 Typora 导出设置「在 </body> 中添加」。见 `theme-demo.md` 第 14~15 节。DEFERRED：引用块内嵌页签组（仅支持正文顶层）。
+- 2026-09-28 参考开源主题借鉴三项（纯 CSS，已落地）：按钮链接、PDF 导出优化。语法见 `Matoujie Demo.md` 第 13~14 节。分栏排版已于 2026-10-05 整体移除（见下）。
+- 2026-09-28 二期：`matoujie-plugin.txt`（自研轻量 JS，源文件即分发文件，自带 `<script>` 包裹）提供两项导出增强：代码块复制按钮、长代码折叠（阈值在插件顶部 CONFIG）。接入 = 复制全文粘贴到 Typora 导出设置「在 </body> 中添加」。见 `Matoujie Demo.md` 第 15 节。页签组（`*tab*` 标记）已于 2026-11-27 从 CSS 与插件 JS 整体移除，README / 展示页同步。
 - **REMOVED** 分栏排版（2026-10-05 整体移除）：原语法「N 个 --- + N+1 个连续引用块 = 2~5 栏」（inline-block 排版）。2026-10-05 曾完成等高改造（双轨：基线 inline-block + @supports container-type 匿名表格 table-cell，成员宽度 cqw、触发 hr display:none、非组首透明 border 承担栏间距、彩条/描边 inset shadow 分支绘制），布局数据在编辑器与导出端均验证通过，但 callout 类型卡片样式与等高机制的视觉冲突经多轮修补仍未收敛，用户决定放弃并整体移除。完整等高实现存档于 `docs/columns-equal-matoujie.css.bak`（复制到主题目录即可重新启用）；`theme-demo.md` 章节已重排（原 14~16 → 13~15），`theme-demo.html` 快照内联旧 CSS 仍含分栏渲染，仅作历史参考。
-- 编辑器内代码复制/折叠：自研 `matoujie-editor.js`（源码在主题仓库，部署副本在 `D:\Typora_A\resources\`），window.html 注入 `<script src="./matoujie-editor.js" defer>`（备份在 resources/window.html.bak）。原理：MutationObserver 扫 `#write pre.md-fences`（CodeMirror 行结构，只碰外层），右上角悬浮按钮组（复制 + 超 20 行默认折叠），样式复用 matoujie.css 的 .mj-code-copy / pre.mj-folded。
+- 编辑器内代码复制/折叠：自研 `matoujie-editor.js`（源码在主题仓库，部署副本在 `D:\Typora\resources\`，2026-11-27 实测注册表 InstallLocation 并核对 SHA256 与仓库源一致；旧记录的 `D:\Typora_A` 已不存在），window.html 注入 `<script src="./matoujie-editor.js" defer>`（备份在 resources/window.html.bak）。原理：MutationObserver 扫 `#write pre.md-fences`（CodeMirror 行结构，只碰外层），右上角悬浮按钮组（复制 + 超 20 行默认折叠），样式复用 matoujie.css 的 .mj-code-copy / pre.mj-folded。
 - **REJECTED** obgnail/typora_plugin（2026-09-28）：46 个模块默认全开导致 Typora 启动明显变慢，用户只需要 2 个功能 → 整体撤除（resources/plugin/ 已删，可从回收站恢复；已还原 window.html 并改注入自研脚本）。教训：编辑器增强优先自研轻量脚本。
 - **REJECTED** 导出 HTML 面包屑（2026-09-28）：已实现过底部胶囊 scrollspy，用户不需要此形态，从插件/CSS/文档全部移除。别再提。
-- 插件 init 顺序坑：initCode 的 wrapper 包裹会使 pre 失去页签面板候选身份 → initTabs 必须先于 initCode。
+- **页签移除后作废的旧坑**：原「initCode 的 wrapper 包裹会使 pre 失去页签面板候选身份 → initTabs 必须先于 initCode」。页签逻辑已删，boot 只调 initCode，别再按旧顺序找问题。
+- **Callout 颜色变量链（2026-11-27 踩）**：`--callout-*` 是语义源；卡片实际读 `--card-*-border` / `--card-*-bg`。曾因 `--card-caution-border: #c93030` 硬编码，交换 `--callout-warning/caution` 后 WARNING 与 CAUTION 同为红色。改卡片配色前先跑变量链解析，别只改 `:root` 的 callout token。
+- **真实导出 DOM 事实**：行内公式不是 `.md-math-inline`（真实为 `.md-inline-math-container` / `mjx-container`，不走 code 样式）；块级公式才是 `.mathjax-block` / `[mdtype="math_block"]`。图表容器为 `.md-diagram-panel.md-fences-adv-panel`。
+- **手写夹具结构**：`#write` 必须是 body 的**后代**（真实导出件为 `<div id="write">`）。写成 `<body id="write">` 会让所有 `body #write ...` 规则静默失效，验证结论全假。
+- **多层引用勿用 `opacity`**：会叠加作用于整棵子树，三层正文衰减到约 0.64。2026-11-27 定为方案 C「纸叠层」：嵌套层去圆角/阴影、底色逐级加深（`#efe3d3` → `#e8d9c4`）、竖线 Clay → 深琥珀；色值全在 `:root` 的 `--quote-*`。
+- **嵌套引用内的行内代码必须反相处理（2026-11-27 算过）**：引用内 code 底是半透明琥珀 `#d8a06f26`，与纸叠层的暖米底同色系，WCAG 底色对比度单层 1.102 → 二级 1.086 → 三级 1.070，越深越糊。故二级规则里覆写 `--mj-code-bg: #fffdfacc` / `--mj-code-border: #d977574d`（解法 ②），三级及更深继承，对比度升到 1.196 / 1.286。把底色改成「逐级变浅」无效（三级仍约 1.109），别再试这个方向。
+- **纯 CSS 只能稳定区分到第三层**：`blockquote blockquote blockquote` 是后代选择器，会命中第三层及更深的所有嵌套引用，≥3 层共用三级底色，不会无限加深。
 - **导出 HTML 代码块是 CodeMirror 结构**：外层 `pre.md-fences`，内部每行一个 `pre.CodeMirror-line`——initCode 必须只选 `pre.md-fences`，用 `pre` 会把每行都包 wrapper 挂按钮，结构全碎。
 - **Typora「在 </body> 中添加」插入的是 HTML 片段**：粘贴裸 JS 不会执行且以纯文本显示在页面底部，必须用 `<script>` 包裹（参考的开源主题的分发文件自带包裹，容易想当然）。
 - typora_plugin 的 auto_number 默认开启且其 CSS 会进导出 HTML → 文档手写编号时导出双重编号。typora_plugin 已撤除，此坑随之消失；若将来重新引入，在 settings.user.toml 写 `[auto_number] ENABLE=false`。

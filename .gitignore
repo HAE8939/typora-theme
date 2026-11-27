@@ -16,3 +16,9 @@ Thumbs.db
 .claude/
 .agents/
 .codegraph/
+
+# WorkBuddy local workspace data (contains machine paths, keep local)
+.workbuddy/
+
+# Local design comparison pages (temporary previews, kept on disk)
+.mj-color-preview/

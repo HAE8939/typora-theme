@@ -21,13 +21,13 @@
       --card-dark: #141413;
       --card-dark-text: #f0ede6;
       --card-dark-muted: #d4d0c8;
-      --card-caution: #fdf2f2;
-      --card-caution-border: #c93030;
+      --card-caution: #fbf3e7;
+      --card-caution-border: #c46e1a;
       --note-color: #3a6fd4;
       --tip-color: #1a8c45;
       --important-color: #6e35d4;
-      --warning-color: #c46e1a;
-      --caution-color: #c93030;
+      --warning-color: #c93030;          /* Warning = 危险 / 红 */
+      --caution-color: #c46e1a;          /* Caution = 警告 / 琥珀 */
       --radius: 12px;
       --shadow: 0 2px 8px rgba(0,0,0,0.08);
       --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
@@ -247,7 +247,7 @@
     }
 
     .callout-card.warning {
-      background: #fbf3e7;
+      background: #fdf2f2;
       border: 1px solid var(--warning-color);
     }
 
@@ -353,27 +353,7 @@
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .demo-btn:hover { background: var(--clay-hover); }
-    .demo-btn.secondary { color: var(--clay); background: transparent; border: 1.5px solid var(--clay); box-shadow: none; }
-    .demo-btn.secondary:hover { color: var(--clay-hover); border-color: var(--clay-hover); background: #d9775714; }
-    .demo-btn.super { color: #fff; background: var(--card-dark); box-shadow: inset 0 0 0 1px #d9775740, var(--shadow); }
-    .demo-btn.super:hover { background: var(--clay-hover); box-shadow: none; }
     .demo-btn-row { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
-    .demo-btn-center { text-align: center; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px dashed var(--border); }
-
-
-    /* Demo: tabs */
-    .demo-tab-bar { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    .demo-tab-btn {
-      font-family: 'Inter', 'Noto Sans SC', sans-serif;
-      font-size: 0.85rem; line-height: 1; padding: 0.45em 1em;
-      border: 1px solid var(--border); border-radius: 999px;
-      background: transparent; color: var(--text-muted); cursor: pointer;
-      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-    .demo-tab-btn:hover { color: var(--clay); border-color: var(--clay); }
-    .demo-tab-btn[aria-selected="true"] { background: var(--clay); border-color: var(--clay); color: #fff; }
-    .demo-tab-panel { margin-top: 1rem; font-size: 14px; line-height: 1.7; color: var(--text); }
-    .demo-tab-panel[hidden] { display: none; }
 
     .typo-sample {
       background: white;
@@ -628,12 +608,12 @@
         <div class="feature-card">
           <div class="feature-icon">🔘</div>
           <h3>按钮链接</h3>
-          <p><code>[&lt;kbd&gt;按钮&lt;/kbd&gt;](url)</code> 实心 / 斜体描边 / 粗体深色三态，整行按钮自动居中。</p>
+          <p><code>[&lt;kbd&gt;按钮&lt;/kbd&gt;](url)</code> 单一实心样式，排版由 Markdown 控制，不再自动居中。</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">📑</div>
-          <h3>页签组</h3>
-          <p><code>*tab*</code> 标记 + 连续内容，导出 HTML 后轮换展示（可选插件）。</p>
+          <div class="feature-icon">⌨️</div>
+          <h3>键盘键样式</h3>
+          <p><code>&lt;kbd&gt;Ctrl+C&lt;/kbd&gt;</code> 深色按键，与行内代码样式明显区分。</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">📋</div>
@@ -669,13 +649,13 @@
         </div>
         <div class="callout-card warning">
           <div class="callout-label">Warning Card</div>
-          <div class="callout-title">注意事项</div>
-          <div class="callout-text">琥珀色语义，适合潜在风险与易出错操作的提醒。</div>
+          <div class="callout-title">危险操作</div>
+          <div class="callout-text">红色语义（危险级），适用于不可逆操作与高风险提醒。</div>
         </div>
         <div class="callout-card danger">
-          <div class="callout-label">Danger Card</div>
-          <div class="callout-title">警告提示</div>
-          <div class="callout-text">红色边框，适用于错误提示和危险操作提醒。</div>
+          <div class="callout-label">Caution Card</div>
+          <div class="callout-title">注意事项</div>
+          <div class="callout-text">琥珀色语义（警告级），适合潜在风险与易出错操作的提醒。</div>
         </div>
       </div>
     </div>
@@ -685,30 +665,9 @@
       <div class="section-title">按钮链接</div>
       <div class="demo-panel">
         <div class="demo-btn-row">
-          <a class="demo-btn" href="https://github.com/HAE8939/typora-theme">标准按钮</a>
-          <a class="demo-btn secondary" href="https://github.com/HAE8939/typora-theme">次按钮</a>
-          <a class="demo-btn super" href="https://github.com/HAE8939/typora-theme">超级按钮</a>
+          <a class="demo-btn" href="https://github.com/HAE8939/typora-theme">按钮 / Get Started</a>
         </div>
-        <div class="demo-btn-center">
-          <a class="demo-btn" href="https://github.com/HAE8939/typora-theme">开始使用 / Get Started</a>
-        </div>
-        <p class="demo-caption">语法：<code>[&lt;kbd&gt;标准按钮&lt;/kbd&gt;](url)</code> 实心 · <code>*[…]*</code> 描边 · <code>**[…]**</code> 深色；整行只有按钮时自动居中（上方虚线以下即为居中示例）。</p>
-      </div>
-    </div>
-
-    <!-- 页签组 -->
-    <div class="section">
-      <div class="section-title">页签组</div>
-      <div class="demo-panel">
-        <div class="demo-tab-bar" role="tablist">
-          <button class="demo-tab-btn" role="tab" aria-selected="true" data-tab="mj-t1">页签一 / First</button>
-          <button class="demo-tab-btn" role="tab" aria-selected="false" data-tab="mj-t2">页签二 / Second</button>
-          <button class="demo-tab-btn" role="tab" aria-selected="false" data-tab="mj-t3">页签三 / Third</button>
-        </div>
-        <div class="demo-tab-panel" id="mj-t1" role="tabpanel">每个面板第一行若是独立加粗行，会自动作为页签标签。</div>
-        <div class="demo-tab-panel" id="mj-t2" role="tabpanel" hidden>导出后点击页签切换，或用 Tab / Shift+Tab 键轮换。</div>
-        <div class="demo-tab-panel" id="mj-t3" role="tabpanel" hidden>不足两个面板时标记会被自动移除，不影响正文。</div>
-        <p class="demo-caption">语法：连续内容前空一行写 <code>*tab*</code>；需配合导出插件，导出 HTML 后生效，编辑器内不做转换。</p>
+        <p class="demo-caption">语法：<code>[&lt;kbd&gt;按钮&lt;/kbd&gt;](url)</code>，仅保留单一实心样式；排版由 Markdown 对齐语法控制，不再自动居中。</p>
       </div>
     </div>
 
@@ -783,7 +742,7 @@
         <p><strong>2.</strong> 复制 <code>matoujie.css</code> 和 <code>fonts/</code> 目录到主题文件夹</p>
         <p><strong>3.</strong> 重启 Typora</p>
         <p><strong>4.</strong> 在 <code>主题</code> 菜单中选择 <strong>Matoujie</strong></p>
-        <p style="margin-top:1.1rem;color:var(--text-muted);"><strong>可选插件</strong>：编辑器内代码复制 / 长码折叠（注入 <code>matoujie-editor.js</code>）、导出 HTML 增强（页签组 + 代码复制，粘贴 <code>matoujie-plugin.txt</code>）。完整步骤见 README。</p>
+        <p style="margin-top:1.1rem;color:var(--text-muted);"><strong>可选插件</strong>：编辑器内代码复制 / 长码折叠（注入 <code>matoujie-editor.js</code>）、导出 HTML 内的代码复制 / 折叠（粘贴 <code>matoujie-plugin.txt</code>）。完整步骤见 README。</p>
       </div>
     </div>
 
@@ -792,24 +751,6 @@
   <footer>
     <p>Matoujie Theme for Typora — Designed by HAE</p>
   </footer>
-
-  <script>
-    (function () {
-      var tabs = document.querySelectorAll('.demo-tab-btn');
-      tabs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          tabs.forEach(function (b) {
-            b.setAttribute('aria-selected', 'false');
-            var p = document.getElementById(b.getAttribute('data-tab'));
-            if (p) p.hidden = true;
-          });
-          btn.setAttribute('aria-selected', 'true');
-          var panel = document.getElementById(btn.getAttribute('data-tab'));
-          if (panel) panel.hidden = false;
-        });
-      });
-    })();
-  </script>
 
 </body>
 </html>

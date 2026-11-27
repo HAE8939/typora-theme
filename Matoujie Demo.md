@@ -8,6 +8,8 @@ This is a text content style and the following are the effects of different text
 
 > 一段引用文本
 > A blockquote for testing.
+>
+> `This is a single line code style`
 
 ---
 
@@ -79,6 +81,8 @@ $$
 
 > 单层引用：读书破万卷，下笔如有神。
 > Single quote: "Read ten thousand books, write as if inspired."
+>
+> `this is code style`
 
 > 多层引用 / Nested:
 > > 二级引用 / Level 2
@@ -99,24 +103,28 @@ $$
 > **Tip Card** — 提示卡片，绿色语义。适用于小贴士、最佳实践与正面建议。
 >
 > 导出 PDF 前先用当前主题预览一遍，可提前发现分页与配色问题。
+> `this is code style`
 
 > [!IMPORTANT]
 >
 > **Feature Card** — 深色卡片，Clay 强调色。适用于重要特性、核心概念。
 >
 > This is a Feature card with dark surface and warm accent color.
+> `this is code style`
 
 > [!WARNING]
 >
-> **Warning Card** — 警告卡片，琥珀色语义。适用于潜在风险、需注意或易出错的事项。
+> **Warning Card** — 危险卡片，红色语义。适用于不可逆操作与高风险提醒。
 >
 > 该操作会影响已导出的历史文件，执行前请先备份。
+> `this is code style`
 
 > [!CAUTION]
 >
-> **Danger Card** — 警告卡片，红色边框。适用于错误提示、危险操作提醒。
+> **Caution Card** — 警告卡片，琥珀色语义。适用于潜在风险、需注意或易出错的事项。
 >
 > 此操作不可逆，请确认后执行。
+> `this is code style`
 
 ---
 
@@ -194,44 +202,9 @@ sequenceDiagram
 
 按钮标签：点击[<kbd>按钮</kbd>](可选，放置链接)查看详情。
 
-其他按钮效果：*[<kbd>使用`*`改变样式</kbd>](可选，放置链接)*
-
-其他按钮效果：**[<kbd>使用`**`改变样式</kbd>](可选，放置链接)**
-
-
-独立一行只有按钮时自动居中：
-
-[<kbd>按钮</kbd>](可选，放置链接)
-
-独立一行只有按钮时取消居中：
-
-<span>[<kbd>按钮</kbd>](可选，放置链接)</span>
-
 ---
 
-## 14. 页签标签
-
-每个面板第一行若是独立加粗行，会自动作为页签标签。
-导出后点击页签切换，或用 Tab / Shift+Tab 键轮换。
-不足两个面板时标记会被自动移除，不影响正文。
-
-*tab*
-
-> **页签一 / First**
->
-> 每个面板第一行若是独立加粗行，会自动作为页签标签。
-
-> **页签二 / Second**
->
-> 导出后点击页签切换，或用 Tab / Shift+Tab 键轮换。
-
-> **页签三 / Third**
->
-> 不足两个面板时标记会被自动移除，不影响正文。
-
----
-
-## 15. PDF 导出优化 / Print
+## 14. PDF 导出优化 / Print
 
 打印 / 导出 PDF 时的行为（`@media print`）：
 
@@ -243,7 +216,7 @@ sequenceDiagram
 
 ---
 
-## 16. 代码块增强 / Code Blocks
+## 15. 代码块增强 / Code Blocks
 
 > 需配合 `matoujie-plugin.txt`，**导出 HTML 后生效**。
 

@@ -12,9 +12,9 @@ Matoujie is a clean, elegant Typora theme designed by HAE. It focuses on a calm,
 - Warm color palette (Clay + Ivory) with careful attention to readability
 - **Unicode-range font isolation** — Chinese and English render with independent @font-face, no visual conflict
 - **Weight decoupling** — body text uses Inter Regular (400) for English, Noto Sans SC Light (300) for Chinese
-- Restrained-style callout cards (Info / Tip / Feature / Warning / Danger)
-- **Button links** — `[<kbd>Button</kbd>](url)` with solid / outline / dark variants; button-only lines auto-center
-- **Tab groups** (optional plugin) — `*tab*` marker + consecutive content, rotates display in exported HTML
+- Restrained-style callout cards (Info / Tip / Feature / Caution / Warning), with Warning as the higher-severity red
+- **Button links** — `[<kbd>Button</kbd>](url)`, a single solid style; alignment follows Markdown
+- **Code block enhancement** (optional plugin) — copy button and long-code folding in the editor and exported HTML
 - **PDF export optimization** — long code blocks wrap and break across pages, table headers repeat per page, no orphan headings
 - Auto link icons on external links (no underline, color only)
 - Optimized sidebar with slate-card styling
@@ -67,11 +67,11 @@ Typora does not execute theme JS inside the editor, so a one-time script injecti
 
 ## Optional Plugin 2: exported HTML enhancements
 
-> Features: tab groups (`*tab*` marker + consecutive content), code copy/collapse buttons in exported HTML.
+> Features: code copy/collapse buttons in exported HTML. Tab groups were removed on 2026-11-27.
 
 1. Open `matoujie-plugin.txt` and copy its **entire content** (the `<script>` wrapper is already included)
 2. In Typora `Preferences` → `Export` → `HTML` → paste into the "**Add to </body>**" field
-3. Takes effect on HTML export; when printing / exporting PDF, tabs expand automatically, long code unfolds, and buttons hide
+3. Takes effect on HTML export; when printing / exporting PDF, long code unfolds and buttons hide
 
 ## Customization
 
