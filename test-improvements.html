@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matoujie 优化验证测试</title>
+  <link rel="stylesheet" href="matoujie.css">
+  <style>
+    body {
+      font-family: "Inter", "Noto Sans SC", -apple-system, sans-serif;
+      max-width: 90ch;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    .test-section {
+      margin: 3em 0;
+      padding: 1.5em;
+      border: 1px solid #e6e0d4;
+      border-radius: 8px;
+      background: #faf9f5;
+    }
+    .test-title {
+      font-size: 1.3em;
+      font-weight: 700;
+      color: #d97757;
+      margin-bottom: 1em;
+    }
+  </style>
+</head>
+<body id="write">
+
+<h1>Matoujie 主题 10 项改进 — 验证测试</h1>
+
+<!-- 测试 #1: 键盘键样式区分 -->
+<div class="test-section">
+  <div class="test-title">测试 #1：键盘键样式区分</div>
+  <p>键盘快捷键 <kbd>Command+Q</kbd> 应显示为深色按键样式，区别于行内代码 <code>const x = 1</code></p>
+  <p>对比：<kbd>Ctrl+S</kbd> vs <code>function()</code> — 应清晰可辨</p>
+</div>
+
+<!-- 测试 #2 & #5: 引用/Callout 内代码块 -->
+<div class="test-section">
+  <div class="test-title">测试 #2 & #5：Callout 卡片内代码块增强</div>
+
+  <blockquote>
+    <p><strong>普通引用内的代码</strong></p>
+    <p>配置文件路径：<code>config.json</code>，使用命令 <code>npm install</code></p>
+  </blockquote>
+
+  <div class="md-alert md-alert-note">
+    <p class="md-alert-text">INFO CARD</p>
+    <p><strong>INFO 卡片内代码应区分</strong></p>
+    <p>输入命令 <code>python main.py</code> 执行脚本，配置文件为 <code>settings.yaml</code></p>
+  </div>
+
+  <div class="md-alert md-alert-tip">
+    <p class="md-alert-text">TIP CARD</p>
+    <p>推荐使用 <code>npm ci</code> 替代 <code>npm install</code> 以保证版本一致</p>
+  </div>
+</div>
+
+<!-- 测试 #3: 数学公式 -->
+<div class="test-section">
+  <div class="test-title">测试 #3：数学公式（不应显示代码框）</div>
+  <p>行内公式：设 $x_0 \sim q(x_0)$，扩散模型前向过程为</p>
+  <div class="mathjax-block">
+    $$q(x_t | x_{t-1}) = \mathcal{N}\left(x_t; \sqrt{1-\beta_t} x_{t-1}, \beta_t \mathbf{I}\right)$$
+  </div>
+  <p>公式应显示为数学排版，不带代码框背景。</p>
+</div>
+
+<!-- 测试 #4: 多层引用 -->
+<div class="test-section">
+  <div class="test-title">测试 #4：多层引用层级优化</div>
+  <blockquote>
+    <p><strong>一级引用</strong></p>
+    <p>这是第一层引用内容。</p>
+    <blockquote>
+      <p><strong>二级引用</strong></p>
+      <p>这是第二层引用，应使用主色边框，透明度递减。</p>
+      <blockquote>
+        <p><strong>三级引用</strong></p>
+        <p>这是第三层引用，边框应为浅灰色，透明度进一步递减。层级应清晰可辨。</p>
+      </blockquote>
+    </blockquote>
+  </blockquote>
+</div>
+
+<!-- 测试 #6: Warning/Caution 语义正确 -->
+<div class="test-section">
+  <div class="test-title">测试 #6：Warning/Caution 语义与颜色</div>
+
+  <div class="md-alert md-alert-caution">
+    <p class="md-alert-text">CAUTION</p>
+    <p><strong>Caution 应为琥珀色</strong>（警告级别）</p>
+    <p>该操作需谨慎，可能影响数据。建议操作前先备份。</p>
+  </div>
+
+  <div class="md-alert md-alert-warning">
+    <p class="md-alert-text">WARNING</p>
+    <p><strong>Warning 应为红色</strong>（危险级别，风险更高）</p>
+    <p>此操作不可逆，执行前请确认无误！</p>
+  </div>
+</div>
+
+<!-- 测试 #7: 图表样式 -->
+<div class="test-section">
+  <div class="test-title">测试 #7：图表样式（Mermaid 容器）</div>
+  <div class="md-diagram-panel">
+    <svg width="300" height="150" viewBox="0 0 300 150">
+      <rect x="10" y="10" width="280" height="130" fill="none" stroke="#d97757" stroke-width="2" rx="4"/>
+      <text x="150" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="#6b6b62">
+        Mermaid / 图表容器示例
+      </text>
+      <text x="150" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#8a8a80">
+        应显示为渐变背景 + 圆角 + 阴影
+      </text>
+    </svg>
+  </div>
+</div>
+
+<!-- 测试 #8: 标准按钮 -->
+<div class="test-section">
+  <div class="test-title">测试 #8：按钮样式（仅标准样式）</div>
+  <p>标准按钮：<a href="#"><kbd>Get Started</kbd></a> 应为实心样式</p>
+  <p>（次按钮、超级按钮已移除，使用场景有限）</p>
+</div>
+
+<!-- 测试 #9: 按钮不自动居中 -->
+<div class="test-section">
+  <div class="test-title">测试 #9：按钮不自动居中</div>
+  <p>按钮不再自动居中：<a href="#"><kbd>Download</kbd></a> 应与文本对齐</p>
+  <p>用户可通过 Markdown 对齐语法手动控制排版，示例 <code>:- center -:</code></p>
+</div>
+
+<!-- 测试 #10: 页签功能已移除 -->
+<div class="test-section">
+  <div class="test-title">测试 #10：页签功能移除</div>
+  <p>页签标签功能已移除（仅在导出 HTML 中有效，使用场景有限）</p>
+  <p>代码块增强功能（复制 / 折叠）仍保留并由插件提供。</p>
+</div>
+
+<!-- 代码块示例 -->
+<div class="test-section">
+  <div class="test-title">代码块示例</div>
+  <pre class="md-fences"><code class="language-javascript">const theme = {
+  primary: "#d97757",   // Clay
+  bg: "#faf9f5",        // Ivory
+  font: "Inter",        // English
+};
+</code></pre>
+</div>
+
+</body>
+</html>

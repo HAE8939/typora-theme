@@ -215,14 +215,14 @@
   /* Callout tokens */
   --callout-note: #3a6fd4;
   --callout-note-bg: #3a6fd41a;
-  --callout-caution: #c93030;
-  --callout-caution-bg: #c930301a;
+  --callout-caution: #c46e1a;
+  --callout-caution-bg: #c46e1a1a;
   --callout-tip: #1a8c45;
   --callout-tip-bg: #1a8c451a;
   --callout-important: #6e35d4;
   --callout-important-bg: #6e35d41a;
-  --callout-warning: #c46e1a;
-  --callout-warning-bg: #c46e1a1a;
+  --callout-warning: #c93030;
+  --callout-warning-bg: #c930301a;
 
   /* [New] UI Card Extensions Tokens - 完全解耦，避免硬编码 */
   --card-important-bg: #141413;          
@@ -604,6 +604,34 @@ body #write sub {
   color: var(--code-text-color);
 }
 
+/* 数学公式块 — 不应显示代码框样式 */
+#write .mathjax-block,
+#write [mdtype="math_block"] {
+  background-color: transparent;
+  border: none;
+  padding: 1em 0;
+  box-shadow: none;
+  color: var(--text-color);
+}
+
+/* 内联数学公式 — 移除代码框样式 */
+#write .md-math-inline {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  color: var(--text-color);
+}
+
+/* 图表/Mermaid 样式优化 */
+#write .md-diagram-panel {
+  background: linear-gradient(135deg, #faf9f5 0%, #f3f0e8 100%);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-large);
+  padding: 1.5em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: var(--font-body);
+}
+
 #write pre.md-fences code {
   background-color: transparent;
   padding: 0;
@@ -616,6 +644,20 @@ body #write sub {
 body #write blockquote {
   --callout-color: var(--blockquote-border-color);
   --callout-bg: var(--blockquote-bg);
+}
+
+/* 多层引用 — 递进式缩进与左边框 */
+body #write blockquote blockquote {
+  margin-left: 1em;
+  margin-right: 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--primary-color);
+  opacity: 0.85;
+}
+
+body #write blockquote blockquote blockquote {
+  border-left-color: var(--text-faint);
+  opacity: 0.75;
 }
 
 body #write .md-alert,
@@ -642,6 +684,16 @@ body #write .md-alert p,
 .md-alert p {
   margin: 0.5em 0;
   color: inherit;
+}
+
+/* Callout 卡片内代码块 — 增强识别度 */
+body #write .md-alert code,
+body #write blockquote code {
+  background-color: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: var(--text-color);
+  font-weight: 500;
+  padding: 0.3em 0.5em;
 }
 
 body #write blockquote cite {
@@ -1108,27 +1160,21 @@ body #write .cm-s-inner .cm-error { color: var(--syntax-error-text); background:
 /* ========================================
   Buttons & Keyboard Keys
   语法：
-    [<kbd>按钮</kbd>](url)      → 标准按钮（实心）
-    *[<kbd>按钮</kbd>](url)     → 次按钮（描边）
-    **[<kbd>按钮</kbd>](url)**  → 超级按钮（深色）
-  独立一行仅由按钮链接组成时自动居中
+    [<kbd>按钮</kbd>](url)      → 标准按钮
   ======================================== */
 :root {
   --btn-bg: var(--primary-color);
   --btn-bg-hover: var(--primary-color-hover);
   --btn-text: #ffffff;
-  --btn-secondary-bg-hover: #d9775714;
-  --btn-super-bg: var(--card-important-bg);
-  --btn-super-hover-bg: var(--primary-color-hover);
 }
 
-/* 键盘按键（不在链接内的 kbd） */
+/* 键盘按键（不在链接内的 kbd）— 强化视觉识别度 */
 #write kbd {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  color: var(--code-text-color);
-  background: var(--code-bg-color);
-  border: 1px solid var(--border-color);
+  color: #ffffff;
+  background: var(--text-color);
+  border: 1px solid var(--text-color);
   border-bottom-width: 2px;
   border-radius: var(--radius-small);
   padding: 0.1em 0.45em;
@@ -1162,107 +1208,9 @@ body #write .cm-s-inner .cm-error { color: var(--syntax-error-text); background:
   box-shadow: none;
 }
 
-/* 次按钮：斜体包裹（编辑器内 em 被替换为 span[md-inline=em]，导出为 em） */
-#write em a kbd,
-#write span[md-inline=em] a kbd {
-  color: var(--btn-bg);
-  background: transparent;
-  border: 1.5px solid var(--btn-bg);
-  box-shadow: none;
-}
-
-#write em a kbd:hover,
-#write span[md-inline=em] a kbd:hover {
-  color: var(--btn-bg-hover);
-  border-color: var(--btn-bg-hover);
-  background: var(--btn-secondary-bg-hover);
-}
-
-/* 超级按钮：粗体包裹（同上，编辑器内为 span[md-inline=strong]） */
-#write strong a kbd,
-#write span[md-inline=strong] a kbd {
-  color: var(--btn-text);
-  background: var(--btn-super-bg);
-  box-shadow: inset 0 0 0 1px #d9775740, var(--shadow-small);
-}
-
-#write strong a kbd:hover,
-#write span[md-inline=strong] a kbd:hover {
-  background: var(--btn-super-hover-bg);
-  box-shadow: none;
-}
-
-#write strong a kbd:active,
-#write span[md-inline=strong] a kbd:active {
-  transform: translateY(1px);
-  box-shadow: inset 0 0 0 1px #d9775740;
-}
-
-/* 整行只有按钮链接（含斜体/粗体包裹）时居中
-   双套选择器：编辑器 DOM 有 span[md-inline]/span.md-link 包裹，导出 DOM 为 em/strong/a
-   （编辑器/导出双套选择器） */
-#write p:has(> :is(span[md-inline=em], span[md-inline=strong], .md-link):only-child a kbd),
-#write p:has(> :is(span[md-inline=em], span[md-inline=strong], .md-link):first-child ~ :is(span[md-inline=em], span[md-inline=strong], .md-link):last-child a kbd),
-#write p:has(> :is(em, strong, a):only-child :is(kbd, a kbd)),
-#write p:has(> :is(em, strong, a):first-child ~ :is(em, strong, a):last-child :is(kbd, a kbd)) {
-  text-align: center;
-}
-
 /* ========================================
-  Plugin UI（配合 matoujie-plugin.txt，仅导出 HTML 后生效）
+  Plugin UI - 代码块增强（复制 / 折叠）
   ======================================== */
-:root {
-  --tab-active-text: #ffffff;
-}
-
-/* ---- 页签组 ---- */
-.mj-tab-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 8px;
-  margin-top: 1.5em;
-}
-
-.mj-tab-btn {
-  font-family: var(--font-body);
-  font-size: 0.85em;
-  line-height: 1;
-  padding: 0.4em 1em;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: var(--transition-fast);
-}
-
-.mj-tab-btn:hover {
-  color: var(--primary-color);
-  border-color: var(--primary-color);
-}
-
-.mj-tab-btn:focus-visible {
-  outline: 2px solid var(--focus-ring-color);
-  outline-offset: 2px;
-}
-
-.mj-tab-btn[aria-selected="true"] {
-  background: var(--btn-bg);
-  border-color: var(--btn-bg);
-  color: var(--tab-active-text);
-}
-
-.mj-tab-panel {
-  margin-top: 1em;
-}
-
-.mj-tab-panel:not(.mj-active) {
-  display: none;
-}
-
-/* ---- 代码块增强（复制 / 折叠） ---- */
 .mj-code {
   position: relative;
 }
