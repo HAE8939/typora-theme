@@ -902,7 +902,7 @@ body #write .md-alert.md-alert-warning p {
   font-size: 0.95rem;
 }
 
-/* ---- Danger Card (via [!CAUTION]) ---- */
+/* ---- Caution Card (via [!CAUTION]) ---- */
 body #write .md-alert.md-alert-caution {
   --callout-color: var(--card-caution-border);
   --mj-code-bg: var(--alert-code-bg-caution);

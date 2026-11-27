@@ -22,6 +22,12 @@
 - **Typora「在 </body> 中添加」插入的是 HTML 片段**：粘贴裸 JS 不会执行且以纯文本显示在页面底部，必须用 `<script>` 包裹（参考的开源主题的分发文件自带包裹，容易想当然）。
 - typora_plugin 的 auto_number 默认开启且其 CSS 会进导出 HTML → 文档手写编号时导出双重编号。typora_plugin 已撤除，此坑随之消失；若将来重新引入，在 settings.user.toml 写 `[auto_number] ENABLE=false`。
 
+## 仓库收录范围（2026-11-27 约定）
+
+- GitHub 只收主题本体与工程相关文件：`matoujie.css` / 插件 / 编辑器脚本 / Demo / `index.html` / README / `AGENTS.md` / 测试夹具 / `docs/` 存档 / 字体。
+- 过程性文档不入库：需求建议草稿（`修改建议*.md`）、优化记录（`优化日志*.md`）等，`.gitignore` 已按模式排除；2026-11-27 已从仓库移除并归档到本机 `%TEMP%\mj-docs-archive-20261127\`（含 `SHA256.txt`）。`.workbuddy/` 与 `.mj-color-preview/` 同样只留本地。
+- 已推送过的文件即便从当前版本删除，历史提交里仍可查到；彻底清除需改写历史并强推，属高风险操作，须先确认。
+
 ## 关键坑（勿重复踩）
 
 - **特异性**：基础引用块样式是 `body #write blockquote` (0,1,2)，覆盖它的新规则必须带 `body` 前缀；`:is()` 取参数中最高特异性（`.md-hr` 是 class）。

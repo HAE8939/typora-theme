@@ -22,3 +22,7 @@ Thumbs.db
 
 # Local design comparison pages (temporary previews, kept on disk)
 .mj-color-preview/
+
+# Process notes (requirements drafts, optimization logs) stay local
+修改建议*.md
+优化日志*.md
